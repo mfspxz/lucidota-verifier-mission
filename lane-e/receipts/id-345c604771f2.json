@@ -1,0 +1,58 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "identity TERMINATED: terminal state, no further transitions (fail closed)",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85VhsjA19iDutbkkKxXDmDxBCZUM5c9vBy5gzQJvqNY6FmPKAi7k2f1c32Mcp8o63FU1hC"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhsjA19iDutbkkKxXDmDxBCZUM5c9vBy5gzQJvqNY6FmPKAi7k2f1c32Mcp8o63FU1hC",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: rotation without prior-key proof stays CLAIMED (L2)"
+  },
+  "receipt_id": "id-345c604771f2",
+  "receipt_sig": "e6453b6a82940ba827261da88c3039fd0d1e34bb5502493c8e8232a08801667e",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "ROTATION",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

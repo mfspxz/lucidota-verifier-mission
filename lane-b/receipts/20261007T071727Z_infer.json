@@ -1,0 +1,19 @@
+{
+  "schema": "laneb/or-receipt@2",
+  "check": "INV4: A verifier that cannot reject is not a verifier",
+  "results": [
+    {
+      "name": "caller-authored generation_id refused",
+      "passed": true
+    },
+    {
+      "name": "promotion-demand option refused",
+      "passed": true
+    },
+    {
+      "name": "honest inference still accepted",
+      "passed": false
+    }
+  ],
+  "verdict": "FAIL"
+}

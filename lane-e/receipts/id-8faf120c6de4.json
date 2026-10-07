@@ -1,0 +1,128 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "identity known",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "path_id fresh",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "PATH_STATE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kind=vouch-quorum",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "PATH_KIND",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "3 self-sovereign vouchers, threshold=2",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "relate",
+      "stage": "PATH_PARAMS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "registration signed by CURRENT key",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "REGISTRATION_PROOF",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "path registered",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85Vhpsd61RAZMRKLTG66aSzbtYR171hKHqUgGJi8T1qpeaK8fGhLFwrmdHXKxDzPLMM7CS",
+      "kind": "vouch-quorum",
+      "params_summary": {
+        "threshold": 2,
+        "vouchers": 3
+      },
+      "path_id": "wot-quorum"
+    }
+  },
+  "established": {
+    "establishes": [
+      "RECOVERY_PATH_REGISTERED"
+    ],
+    "kind": "vouch-quorum",
+    "path_id": "wot-quorum"
+  },
+  "identity_did": "did:key:z85Vhpsd61RAZMRKLTG66aSzbtYR171hKHqUgGJi8T1qpeaK8fGhLFwrmdHXKxDzPLMM7CS",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "ESTABLISHED: recovery path pre-registered",
+    "observe": "registration request observed",
+    "relate": "path bound to identity by current-key proof"
+  },
+  "receipt_id": "id-8faf120c6de4",
+  "receipt_sig": "39c8fcd80ec17dc2742e99c57eae78044e88a17da51792a64b482e05c08f75c9",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "PATH_REGISTER",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

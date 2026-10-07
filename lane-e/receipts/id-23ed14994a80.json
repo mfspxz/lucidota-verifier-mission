@@ -1,0 +1,104 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "prior key k-a08e2391230cac5e is CURRENT",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "OLD_KEY_CURRENT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "new key on-curve, fresh",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "NEW_KEY_VALID",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "rotation proof verifies against PRIOR key \u2014 rotation ESTABLISHED (was CLAIMED)",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "record",
+      "stage": "ROTATION_PROOF",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "rotation established",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85VhtNuHKVHzucnneGtVU8TqsMNDvswDziHvjrq56P6jJ3HFZKLULCSyqLQeihFmMEZFLx"
+    }
+  },
+  "established": {
+    "establishes": [
+      "ROTATION_ESTABLISHED"
+    ],
+    "new_kid": "k-935d56160dfc41a0",
+    "old_kid": "k-a08e2391230cac5e"
+  },
+  "identity_did": "did:key:z85VhtNuHKVHzucnneGtVU8TqsMNDvswDziHvjrq56P6jJ3HFZKLULCSyqLQeihFmMEZFLx",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "ESTABLISHED: key rotated; prior key ROTATED",
+    "observe": "rotation request observed (CLAIMED)",
+    "record": "prior-key proof recorded valid"
+  },
+  "receipt_id": "id-23ed14994a80",
+  "receipt_sig": "732abd2be59458df9a66185da381f6ae1babeea7c82c9cadc03fb7c19c3c140d",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "ROTATION",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

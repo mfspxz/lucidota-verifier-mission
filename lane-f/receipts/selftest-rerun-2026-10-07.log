@@ -1,0 +1,28 @@
+PASS inactive default blocks intake
+PASS inactive default blocks register
+PASS inactive default blocks bind_verification
+PASS registry round-trip
+PASS missing observer rejected+receipt
+PASS missing observation rejected+receipt
+PASS missing observed_at rejected+receipt
+PASS missing trust_domain rejected+receipt
+PASS missing capture_mechanism rejected+receipt
+PASS missing kind_declared rejected+receipt
+PASS missing falsifier rejected+receipt
+PASS intake evidence record
+PASS kind starts declared-only
+PASS intake status capped
+PASS declared kind does not promote
+PASS assertion-shaped evidence rejected
+PASS expired intake rejected
+PASS staged verifier binding fails closed
+PASS rejection receipt verifies — 18 checks
+PASS intake receipt verifies
+PASS intake trace admissible — ADMISSIBLE
+PASS declared-kind promotion blocked
+PASS wiring audit: worker.js clean
+PASS wiring audit: server.py clean
+PASS wiring audit: server.py clean
+PASS wiring audit: server.py clean
+
+26/26 passed

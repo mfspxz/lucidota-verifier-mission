@@ -1,0 +1,32 @@
+{
+ "attack_id": "W-09",
+ "attack_name": "cycle through witness (A<->B mutual witness)",
+ "battery_verdict": "PASS",
+ "expected": "UNKNOWN",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": false,
+    "note": "cycle: aaaaaaaaaaaa -> bbbbbbbbbbbb -> aaaaaaaaaaaa"
+   },
+   {
+    "check": "W-CYCLE",
+    "holds": false,
+    "note": "W-CYCLE/INV4: mutual-witness cycle detected among attestations aaaaaaaaaaaa -> bbbbbbbbbbbb -> aaaaaaaaaaaa \u2014 the attestation graph cannot be ordered. Cycles never promote to ESTABLISHED."
+   }
+  ],
+  "evidence_kind": "UNKNOWN",
+  "exp_id": "exp-1",
+  "result": "UNKNOWN",
+  "timestamp": "2026-10-07T16:10:32Z",
+  "tool": "witness.verify",
+  "witness_note": "UNKNOWN is not ESTABLISHED. The verifier could not determine the witness channel; the record is not promoted.",
+  "witnessed": false
+ }
+}

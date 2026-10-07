@@ -1,0 +1,116 @@
+{
+  "schema": "laneb/or-receipt@1",
+  "label": "autorouter-identity",
+  "claimant": "openrouter.ai (EXTERNAL \u2014 evidence source, NOT authority)",
+  "inference": {
+    "model_requested": "openrouter/free",
+    "options_echo": {
+      "max_tokens": 8
+    },
+    "started_at_utc": "2026-10-07T00:47:21.966481+00:00",
+    "ended_at_utc": "2026-10-07T00:47:22.675023+00:00"
+  },
+  "verdict": "EVIDENCE_CAPTURED",
+  "response": {
+    "http_status": 200,
+    "latency_s": 0.706,
+    "request_id_header": null,
+    "generation_id": "gen-1791334043-iUq94Gun74jUo63adcUg",
+    "response_model_claimed": "cohere/north-mini-code:free",
+    "finish_reason": "length",
+    "content_present": false,
+    "content_len": 0,
+    "tool_calls_present": false,
+    "usage_reported": {
+      "prompt_tokens": 2,
+      "completion_tokens": 8,
+      "total_tokens": 10,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 7,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "headers_redacted": {
+      "date": "Wed, 07 Oct 2026 00:47:23 GMT",
+      "content-type": "application/json",
+      "cf-ray": "a468e4e9d9724c7c-SJC",
+      "server": "cloudflare",
+      "server-timing": "cfEdge;dur=9,cfOrigin;dur=0,cfWorker;dur=227",
+      "access-control-allow-origin": "*",
+      "x-generation-id": "gen-1791334043-iUq94Gun74jUo63adcUg",
+      "access-control-expose-headers": "X-Generation-Id,X-Provider-Name,request-id,cf-ray",
+      "set-cookie": "<redacted>",
+      "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+      "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    }
+  },
+  "corroboration": {
+    "available": true,
+    "query_attempts": [
+      0,
+      4,
+      10
+    ],
+    "model": "cohere/north-mini-code-20260617:free",
+    "provider_name": "Cohere",
+    "tokens_prompt": 2,
+    "tokens_completion": 7,
+    "native_tokens_prompt": 2,
+    "native_tokens_completion": 8,
+    "total_cost": 0,
+    "upstream_inference_cost": 0,
+    "finish_reason": "length",
+    "native_finish_reason": "max_tokens",
+    "streamed": true,
+    "router": "openrouter/free",
+    "request_id": "req-1791334043-hXWpH6arTaiOAjPBZxHH",
+    "upstream_id_present": true,
+    "created_at": "2026-10-07T00:47:23.188Z",
+    "native_billed_mismatch": true
+  },
+  "identity": {
+    "model_requested": "openrouter/free",
+    "model_claimed_in_response": "cohere/north-mini-code:free",
+    "model_claimed_in_generation_record": "cohere/north-mini-code-20260617:free",
+    "requested_matches_response": false,
+    "response_matches_generation_record": false,
+    "identity_divergence": true
+  },
+  "tokens": {
+    "prompt": 2,
+    "completion": 8,
+    "total": 10,
+    "provenance": "REPORTED by OpenRouter in response body; NOT independently verified; cannot be audited against the real run.",
+    "cost_claimed": 0
+  },
+  "trust_answers": {
+    "who_claims": "OpenRouter API (external commercial provider)",
+    "what_signed_or_recorded": "nothing cryptographically signed; generation id + second-record lookup are server-asserted records",
+    "independently_verifiable": "NO for model-that-ran and token truth; PARTIAL for cost (account credit endpoint, same trust root)",
+    "trust_root": "OpenRouter account/edge \u2014 same party that claims",
+    "establishes": "OpenRouter accepted request R and returned response S under generation id G",
+    "does_NOT_establish": [
+      "the named model actually executed",
+      "token counts are true",
+      "spend is zero (corroborated only via same provider)"
+    ],
+    "can_we_say_NO": "YES \u2014 to any claim requiring the model to be proven as the executing model, or usage to be proven true. We must refuse promotion of REPORTED usage to VERIFIED usage."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "did parses; kind=did:key",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "root form did:key valid (self-sovereign)",
+      "laws": [
+        1
+      ],
+      "node": "observe",
+      "stage": "ROOT_FORMAT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "identity_root=did:key allowed; no forbidden markers (Amendment 4)",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "ROOT_POLICY",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "did already registered (no double birth)",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "UNIQUENESS",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "binding_type": "fido2",
+      "claimed_extra": "",
+      "did": "did:key:z85VhqwGJ4YC2VM3gqQbhsWPAT8VrsCdYPh4x9CPRb7C2gRrSWD2yVKDWFMYPbWwZ9Xmf3D",
+      "identity_root": "did:key"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhqwGJ4YC2VM3gqQbhsWPAT8VrsCdYPh4x9CPRb7C2gRrSWD2yVKDWFMYPbWwZ9Xmf3D",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: UNIQUENESS failed (did already registered (no double birth))",
+    "observe": "birth request observed for did kind did:key",
+    "relate": "root bound to self-sovereign policy"
+  },
+  "receipt_id": "id-5deb612c4448",
+  "receipt_sig": "68e41ddbd3295c35d59c23d3e130e9cfdd33eb4d87dcbde029aead0a32cfbbc9",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "BIRTH",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

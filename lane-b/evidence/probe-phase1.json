@@ -1,0 +1,151 @@
+{
+  "probe": "phase1-discovery",
+  "items": [
+    {
+      "name": "GET /models",
+      "status": 200,
+      "latency_s": 1.425,
+      "note": "full catalog incl. provider attribution",
+      "body_keys": [
+        "data",
+        "total_count",
+        "links"
+      ]
+    },
+    {
+      "name": "GET /auth/key",
+      "status": 200,
+      "latency_s": 0.694,
+      "note": "read-only key metadata incl. limit/usage",
+      "body_keys": [
+        "data"
+      ]
+    },
+    {
+      "name": "POST /responses",
+      "status": 200,
+      "latency_s": 5.526,
+      "note": "responses API surface (OpenAI-compatible)",
+      "body_keys": [
+        "id",
+        "object",
+        "created_at",
+        "model",
+        "status",
+        "completed_at",
+        "output",
+        "error",
+        "incomplete_details",
+        "tools",
+        "tool_choice",
+        "parallel_tool_calls",
+        "max_output_tokens",
+        "temperature",
+        "top_p",
+        "presence_penalty",
+        "frequency_penalty",
+        "top_logprobs",
+        "max_tool_calls",
+        "metadata",
+        "background",
+        "previous_response_id",
+        "service_tier",
+        "truncation",
+        "store",
+        "instructions",
+        "text",
+        "reasoning",
+        "safety_identifier",
+        "prompt_cache_key",
+        "prompt_cache_options",
+        "usage"
+      ]
+    },
+    {
+      "name": "POST https://openrouter.ai/api/anthropic/v1/messages",
+      "status": 404,
+      "latency_s": 0.565,
+      "note": "Anthropic-compat candidate endpoint",
+      "body_keys": [
+        "error"
+      ]
+    }
+  ],
+  "catalog": {
+    "total_models": 466,
+    "free_models": 20,
+    "sample_free_ids": [
+      "inclusionai/ling-3.1-flash",
+      "apodex/apodex-1.1-mini:free",
+      "inclusionai/ling-3.0-flash-sante:free",
+      "dots-studio/dots-3-note-preview:free",
+      "liquid/lfm-2.5-2.6b:free",
+      "nvidia/nemotron-3.5-lightning:free",
+      "thinkingmachines/inkling-small:free",
+      "poolside/laguna-s-2.1:free",
+      "thinkingmachines/inkling:free",
+      "poolside/laguna-xs-2.1:free",
+      "cohere/north-mini-code:free",
+      "nvidia/nemotron-3.5-content-safety:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "google/gemma-4-26b-a4b-it:free"
+    ],
+    "sample_free_fields": [
+      "id",
+      "canonical_slug",
+      "hugging_face_id",
+      "name",
+      "created",
+      "description",
+      "context_length",
+      "architecture",
+      "pricing",
+      "top_provider",
+      "per_request_limits",
+      "supported_parameters",
+      "default_parameters",
+      "supported_voices",
+      "knowledge_cutoff",
+      "expiration_date",
+      "links",
+      "benchmarks",
+      "reasoning"
+    ],
+    "free_by_provider": {
+      "inclusionai": 2,
+      "apodex": 1,
+      "dots-studio": 1,
+      "liquid": 1,
+      "nvidia": 5,
+      "thinkingmachines": 2,
+      "poolside": 2,
+      "cohere": 1,
+      "google": 4,
+      "openrouter": 1
+    }
+  },
+  "key": {
+    "limit": 0,
+    "usage": 0,
+    "is_free_tier": true
+  },
+  "baseline": {
+    "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004442Z_baseline-inference.json",
+    "verdict": "EVIDENCE_CAPTURED",
+    "identity": {
+      "model_requested": "nvidia/nemotron-3.5-lightning:free",
+      "model_claimed_in_response": "nvidia/nemotron-3.5-lightning:free",
+      "model_claimed_in_generation_record": null,
+      "requested_matches_response": true,
+      "response_matches_generation_record": null
+    },
+    "usage_reported": {
+      "prompt": 23,
+      "completion": 32,
+      "total": 55,
+      "provenance": "REPORTED by OpenRouter in response body; NOT independently verified; cannot be audited against the real run.",
+      "cost_claimed": null
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "CLAIMED_ONLY",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "prior key k-057cc817b3b6cd97 is CURRENT",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "OLD_KEY_CURRENT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "new key on-curve, fresh",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "NEW_KEY_VALID",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "rotation proof (must be prior-key signed): signature invalid (proof does not verify \u2014 stays CLAIMED)",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "record",
+      "stage": "ROTATION_PROOF",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85VhtRpjPD2iLJGfqT4aFY39gppWKT6JZQueMRsctwJWFrRZYvFJ7FC553hUxqLhhxePRR"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhtRpjPD2iLJGfqT4aFY39gppWKT6JZQueMRsctwJWFrRZYvFJ7FC553hUxqLhhxePRR",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: rotation without prior-key proof stays CLAIMED (L2)"
+  },
+  "receipt_id": "id-9e085b790db3",
+  "receipt_sig": "8d3141d644ccb3fe1b011227ffcc838b8d984e77269cc22b73090b837fd84bb8",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "ROTATION",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

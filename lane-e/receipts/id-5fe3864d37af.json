@@ -1,0 +1,72 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "did parses; kind=did:key",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "identity_root='kyc' not in allowed ('did:key', 'did:jwk') (Amendment 4)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "relate",
+      "stage": "ROOT_POLICY",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "binding_type": "fido2",
+      "claimed_extra": "",
+      "did": "did:key:z85VhvR1wD4No6LM4hcgMZbcibc3XJrj59CYW5LnDhuZTPPHbLWvRUxzmzyKN8znnhBfjAi",
+      "identity_root": "kyc"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhvR1wD4No6LM4hcgMZbcibc3XJrj59CYW5LnDhuZTPPHbLWvRUxzmzyKN8znnhBfjAi",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: ROOT_POLICY failed (identity_root='kyc' not in allowed ('did:key', 'did:jwk') (Amendment 4))",
+    "observe": "birth request observed for did kind did:key"
+  },
+  "receipt_id": "id-5fe3864d37af",
+  "receipt_sig": "9f9d0dc024ca3113617d1055373dc0b4eb7ee4b15beec8fca5560e4d1a4d8c31",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "BIRTH",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

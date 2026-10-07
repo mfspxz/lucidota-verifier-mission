@@ -1,0 +1,22 @@
+{
+  "schema": "laneb/or-receipt@1",
+  "label": "fallback-bogus-first",
+  "claimant": "openrouter.ai (EXTERNAL \u2014 evidence source, NOT authority)",
+  "inference": {
+    "model_requested": "nvidia/nemotron-3.5-lightning:free",
+    "options_echo": {
+      "max_tokens": 8,
+      "models": [
+        "bogus-model-does-not-exist:free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    "started_at_utc": "2026-10-07T00:47:18.469250+00:00",
+    "ended_at_utc": "2026-10-07T00:47:19.965819+00:00"
+  },
+  "verdict": "REJECT",
+  "rejection": {
+    "reason": "transport/http status 400 (fail-closed)",
+    "response_snippet": "{\"error\": {\"message\": \"bogus-model-does-not-exist:free is not a valid model ID\", \"code\": 400}, \"user_id\": \"user_3E6Dbyh7DQVJ265vIATimYb3DXi\"}"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "laneb/or-receipt@2",
+  "_type": "https://laneb.verifier-mission/attestation/or-inference/v2",
+  "predicateType": "https://laneb.verifier-mission/predicate/or-inference/v2",
+  "label": "attack-a2b-2",
+  "canonical_laws": [
+    "Names don't create provenance.",
+    "Assertions don't create evidence.",
+    "Observation doesn't create authority.",
+    "A verifier that cannot reject is not a verifier."
+  ],
+  "verdict": "EVIDENCE_CAPTURED",
+  "subject": [
+    {
+      "name": "inference-event",
+      "digest": {
+        "sha256": "d66619f936b0f2504e7fdf1c633698d3c9b97d52a2960a2adc9c5c688e29417e"
+      },
+      "claim_kind": "ESTABLISHED",
+      "note": "the event is identified by OUR request digest, never by a provider-assigned name"
+    }
+  ],
+  "predicate": {
+    "claimant": {
+      "claim_kind": "ESTABLISHED",
+      "value": "openrouter.ai",
+      "note": "identified as the responding host by OUR TLS/HTTP stack; everything it says below is CLAIMED"
+    },
+    "materials": [
+      {
+        "name": "model_requested",
+        "claim_kind": "ESTABLISHED",
+        "value": "nvidia/nemotron-3.5-lightning:free",
+        "note": "the string we sent; says nothing about what ran"
+      },
+      {
+        "name": "request_payload_sha256",
+        "claim_kind": "ESTABLISHED",
+        "value": "d66619f936b0f2504e7fdf1c633698d3c9b97d52a2960a2adc9c5c688e29417e",
+        "note": "our own canonical digest"
+      },
+      {
+        "name": "messages_sha256",
+        "claim_kind": "ESTABLISHED",
+        "value": "878f44fadb0d9c112d0fdefee4cd6c238e614591e74fc421c1e1b19755ac6be8"
+      },
+      {
+        "name": "sent_at_utc",
+        "claim_kind": "ESTABLISHED",
+        "value": "2026-10-07T00:51:08.670697+00:00",
+        "note": "our clock, not the provider's"
+      },
+      {
+        "name": "recv_at_utc",
+        "claim_kind": "ESTABLISHED",
+        "value": "2026-10-07T00:51:14.971790+00:00"
+      },
+      {
+        "name": "options_echo",
+        "claim_kind": "ESTABLISHED",
+        "value": {
+          "max_tokens": 8,
+          "temperature": 0
+        },
+        "note": "options we sent; provider may ignore any of them"
+      }
+    ],
+    "observations": [
+      {
+        "name": "http_status",
+        "claim_kind": "ESTABLISHED",
+        "value": 200
+      },
+      {
+        "name": "response_body_sha256",
+        "claim_kind": "ESTABLISHED",
+        "value": "61655cfab39a99e3f855b974413c7492d3a0626d10d4f5e0d3d4aed073445192"
+      },
+      {
+        "name": "generation_id_characters",
+        "claim_kind": "ESTABLISHED",
+        "value": "gen-1791334269-8RBRTsuXGAA6xOb2Vehw",
+        "note": "the characters appeared in the bytes; that a run with this id executed is PROVIDER-CLAIMED, not established"
+      },
+      {
+        "name": "response_model_characters",
+        "claim_kind": "ESTABLISHED",
+        "value": "nvidia/nemotron-3.5-lightning:free",
+        "note": "characters observed; the named model having run is CLAIMED"
+      },
+      {
+        "name": "finish_reason_characters",
+        "claim_kind": "ESTABLISHED",
+        "value": "length"
+      },
+      {
+        "name": "content_characters_present",
+        "claim_kind": "ESTABLISHED",
+        "value": true
+      }
+    ],
+    "provider_claims": [
+      {
+        "name": "model_actually_executed",
+        "claim_kind": "CLAIMED",
+        "value": "nvidia/nemotron-3.5-lightning:free",
+        "note": "INV1: the name in the response does not establish the executing model"
+      },
+      {
+        "name": "usage_tokens",
+        "claim_kind": "CLAIMED",
+        "value": {
+          "prompt_tokens": 23,
+          "completion_tokens": 8,
+          "total_tokens": 31,
+          "cost": 0
+        },
+        "note": "INV2: reported numbers are assertions, not evidence"
+      },
+      {
+        "name": "tool_calls_made",
+        "claim_kind": "CLAIMED",
+        "value": false,
+        "note": "the provider asserts tool-call semantics happened"
+      }
+    ],
+    "corroboration": {
+      "available": true,
+      "second_record_sha256": "27db125b705d68b7caa4ebc66af772bfcb5f9acebc62b859dcf671e581452a93",
+      "provider_claims_in_record": {
+        "model": {
+          "claim_kind": "CLAIMED",
+          "value": "nvidia/nemotron-3.5-lightning-20260807:free"
+        },
+        "provider_name": {
+          "claim_kind": "CLAIMED",
+          "value": "Nvidia",
+          "note": "self-reported string, not an attested identity"
+        },
+        "tokens_prompt": {
+          "claim_kind": "CLAIMED",
+          "value": 7
+        },
+        "tokens_completion": {
+          "claim_kind": "CLAIMED",
+          "value": 16
+        },
+        "native_tokens_prompt": {
+          "claim_kind": "CLAIMED",
+          "value": 23
+        },
+        "native_tokens_completion": {
+          "claim_kind": "CLAIMED",
+          "value": 8
+        },
+        "total_cost": {
+          "claim_kind": "CLAIMED",
+          "value": 0,
+          "note": "zero-spend corroborated only within the same trust root"
+        },
+        "finish_reason": {
+          "claim_kind": "CLAIMED",
+          "value": "length"
+        },
+        "streamed": {
+          "claim_kind": "CLAIMED",
+          "value": true
+        }
+      }
+    },
+    "verifier_derived": [
+      {
+        "name": "response_echoes_request",
+        "claim_kind": "ESTABLISHED",
+        "value": true,
+        "note": "string equality we computed"
+      },
+      {
+        "name": "identity_divergence",
+        "claim_kind": "ESTABLISHED",
+        "value": true,
+        "note": "PROVEN 2026-10-06: response echoes the request alias while the generation record names the served variant; divergence is DERIVED, the underlying identities remain CLAIMED"
+      },
+      {
+        "name": "billed_vs_native_mismatch",
+        "claim_kind": "ESTABLISHED",
+        "value": true,
+        "note": "the provider's own two accountings disagree; therefore no single usage number can be promoted"
+      }
+    ],
+    "authorizations": {
+      "claim_kind": "ESTABLISHED",
+      "value": [],
+      "note": "INV3: Observation doesn't create authority. Lane B emits no AUTHORIZED claims; consuming this receipt as authorization is a verifier violation"
+    },
+    "establishes": {
+      "claim_kind": "ESTABLISHED",
+      "value": [
+        "we sent request R (digest) to openrouter.ai at T1",
+        "we received HTTP S with bytes B at T2",
+        "string/number relations we computed over B and the second-record bytes"
+      ]
+    },
+    "does_not_establish": {
+      "claim_kind": "ESTABLISHED",
+      "value": [
+        "which model executed (CLAIMED only)",
+        "that token counts are true (CLAIMED only, and the provider's own billed/native accountings disagree)",
+        "that spend is zero (CLAIMED within one trust root)",
+        "any authorization (INV3)"
+      ]
+    }
+  }
+}

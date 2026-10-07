@@ -1,0 +1,83 @@
+{
+  "body": {
+    "decision": "REJECT",
+    "expected_nonce_bound": true,
+    "q_does_not_establish": [
+      "that any worker is AUTHORIZED to do anything (authorization is a separate sovereign decision)",
+      "that the GPU measurements are true -- only that NRAS signed this statement about them",
+      "that the key holder is honest -- only that the signature verifies under the pinned key",
+      "anything about RIM bundles or revocation beyond what NRAS claims server-side (unverified here)"
+    ],
+    "q_establishes": [
+      "the byte-string presented was signed by the holder of the resolved P-384 private key",
+      "the signer asserts the enclosed claims (iss, nonce, digests, verdict) as NRAS",
+      "the EAT is bound to our challenge nonce (replay-resistant within freshness window)"
+    ],
+    "q_independently_verifiable": {
+      "how": "ES384 over P-384, key from locally-cached JWKS, zero network at verify time",
+      "no_paths": [
+        {
+          "detail": "header alg 'none' not in policy allowlist ['ES384']",
+          "evidence": {
+            "alg": "none"
+          },
+          "name": "KEY_RESOLUTION",
+          "status": "FAIL"
+        }
+      ],
+      "verifier_can_say_no": true
+    },
+    "q_trust_root": {
+      "allowed_algorithms": [
+        "ES384"
+      ],
+      "issuer": "https://nras.attestation.nvidia.com",
+      "jwks_source": "https://nras.attestation.nvidia.com/.well-known/jwks.json",
+      "network_at_verify_time": false,
+      "pin_mode": "none",
+      "trust_domain": "nvidia-nras",
+      "verified_locally": true
+    },
+    "q_what_was_signed": {},
+    "q_who_claims_this": {
+      "iss": "https://nras.attestation.nvidia.com",
+      "note": "unresolved -- see stages"
+    },
+    "reason_code": "ALG_NOT_ALLOWED",
+    "stages": [
+      {
+        "detail": "JWT structure parsed; claims UNTRUSTED at this stage",
+        "evidence": {
+          "header_keys": [
+            "alg",
+            "kid",
+            "typ"
+          ],
+          "payload_keys": [
+            "eat_nonce",
+            "exp",
+            "iat",
+            "iss",
+            "sub",
+            "submods",
+            "x-nvidia-overall-att-result",
+            "x-nvidia-ver"
+          ]
+        },
+        "name": "PARSE",
+        "status": "PASS"
+      },
+      {
+        "detail": "header alg 'none' not in policy allowlist ['ES384']",
+        "evidence": {
+          "alg": "none"
+        },
+        "name": "KEY_RESOLUTION",
+        "status": "FAIL"
+      }
+    ]
+  },
+  "receipt_kind": "eat-verify-reject",
+  "sha256": "69ade63c019afbd05f88c77c453ba209a02159373f44f187a4c5e486af53a8ed",
+  "ts": "2026-10-07T00:46:55.592862+00:00"
+}

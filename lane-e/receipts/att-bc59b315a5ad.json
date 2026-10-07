@@ -1,0 +1,54 @@
+{
+  "adapter": "",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "basis": "no evidence established; fail closed",
+    "decision": "DENY"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "forgery-rejection selftest",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "POLICY",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "no caller claim presented at this stage"
+  },
+  "established": {
+    "establishes": []
+  },
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY at POLICY: forgery-rejection selftest"
+  },
+  "receipt_id": "att-bc59b315a5ad",
+  "receipt_sig": "7d8c006b12be6f28ce78daaa82ce66e763c5dbfef285473c7f116a70557e60b6",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "trust_domain": "selftest-domain",
+  "ts": 1791335856.9158523
+}

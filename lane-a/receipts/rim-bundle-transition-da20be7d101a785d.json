@@ -1,0 +1,21 @@
+{
+  "body": {
+    "added": [
+      "NV_GPU_DRIVER_GH100_595.71.05"
+    ],
+    "at": "2026-10-07T06:31:08.027399+00:00",
+    "event": "RimBundleTransition",
+    "new_absent": false,
+    "new_ids": [
+      "NV_GPU_DRIVER_GH100_595.71.05"
+    ],
+    "note": "rotation is an explicit state transition; references to removed bundle ids fail closed from this point; absence of any bundle set means no RIM-derived claim can be referenced",
+    "old_absent": false,
+    "old_ids": [],
+    "removed": [],
+    "rim_claim_kind": "CLAIMED"
+  },
+  "receipt_kind": "rim-bundle-transition",
+  "sha256": "da20be7d101a785d2018a7b83f2eab819e3e25566aec6fed80e49b7f35a95673",
+  "ts": "2026-10-07T06:31:08.027451+00:00"
+}

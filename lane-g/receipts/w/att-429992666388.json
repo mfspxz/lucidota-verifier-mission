@@ -1,0 +1,37 @@
+{
+ "attack_id": "W-07b",
+ "attack_name": "witness for the wrong subject (subject_id mismatch)",
+ "battery_verdict": "PASS",
+ "expected": "REJECT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "W-BIND",
+    "holds": false,
+    "note": "W-BIND: witness attestation binds a different execution/subject/experiment \u2014 a witness for the wrong subject is not a witness for this one."
+   }
+  ],
+  "evidence_kind": "ASSERTION",
+  "exp_id": "exp-1",
+  "result": "REJECT",
+  "timestamp": "2026-10-07T16:10:31Z",
+  "tool": "witness.verify",
+  "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
+  "witnessed": false
+ }
+}

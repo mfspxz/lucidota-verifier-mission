@@ -1,0 +1,6 @@
+ATTACK resolve result: REJECT
+ATTACK licensing check: [{"check": "AUTHORITY licensed by WARRANT", "holds": false, "note": "I8: AUTHORITY claims require >=1 VERIFIED WARRANT row (bound to an authority receipt envelope); cited rows are ['MEASUREMENT'] \u2014 RELATIONSHIP != A
+CONTROL artifact class: MINTED_WARRANT
+CONTROL verify: VERIFIED WARRANT
+CONTROL resolve result: ACCEPT
+REGRESSION KILLED: R020 attack REJECTED, warranted control ACCEPTED

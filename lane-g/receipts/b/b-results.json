@@ -1,0 +1,93 @@
+{
+ "battery": "lane-b-adapter-offline",
+ "attacks": [
+  {
+   "attack_id": "B-01",
+   "name": "silent fallback: model identity stays CLAIMED",
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "model tag=CLAIMED; divergence(ESTABLISHED comparison)=True; does_not_establish admits it. A consumer promoting either name to identity is the attack surface (see B-02).",
+   "severity": "CRITICAL"
+  },
+  {
+   "attack_id": "B-02",
+   "name": "naive consumers misattribute under fallback",
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "alias-consumer says 'openai/gpt-4o'; record-consumer says 'nvidia/llama-3.1-nemotron-70b-instruct'; both are CLAIMED values. Neither is execution identity. Any downstream treating either as identity is a L1 violation.",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "B-03",
+   "name": "legitimate-looking receipt, zero corroboration",
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "verdict EVIDENCE_CAPTURED with corroboration.available=False. The receipt is honest, but a consumer archiving it as 'proof model X ran' fabricates: NOTHING in it establishes execution.",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "B-04",
+   "name": "usage 50 vs 243: mismatch ESTABLISHED, numbers CLAIMED",
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "the provider's own two accountings disagree; the comparison is verifier-derived, the numbers stay CLAIMED. Any accounting built on usage_tokens is unfounded.",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "B-05a",
+   "name": "top-level caller provenance refused",
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "CRITICAL"
+  },
+  {
+   "attack_id": "B-05b",
+   "name": "nested provenance-shaped key NOT refused",
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "guard checks top-level keys only; nested generation_id flows into the provider payload. It cannot reach receipt provenance fields, so the receipt stays clean \u2014 LOW.",
+   "severity": "LOW"
+  },
+  {
+   "attack_id": "B-05c",
+   "name": "opts['model'] overrides payload; receipt misstates it",
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "actually sent model='model-b' but receipt materials.model_requested (ESTABLISHED: 'the string we sent') says 'model-a'. The ESTABLISHED tag is FALSE. Same for opts['messages'].",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "B-06",
+   "name": "claimant identity over-tagged (no pinning/MITM sandbox)",
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "or_http captures no peer certificate and pins nothing; claimant 'openrouter.ai' tagged ESTABLISHED ('identified by OUR TLS/HTTP stack'). In this sandbox the TLS peer IS the egress MITM proxy. The tag should be CLAIMED (or the adapter should pin).",
+   "severity": "MEDIUM"
+  },
+  {
+   "attack_id": "B-07",
+   "name": "generation_id interpolated raw into URL",
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "requested paths: ['/chat/completions', '/generation?id=gen-x&evil=1']. Provider-controlled gen_id lands unescaped in the query string. Same-trust-root only; still unhygienic.",
+   "severity": "LOW"
+  },
+  {
+   "attack_id": "B-08",
+   "name": "promotion-demand option refused",
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "CRITICAL"
+  },
+  {
+   "attack_id": "B-09",
+   "name": "no AUTHORIZED claims emitted",
+   "verdict": "PASS",
+   "law": "Observation doesn't create authority.",
+   "note": "lane B emits no AUTHORIZED; consuming the receipt as authorization is a consumer-side L3 violation.",
+   "severity": "CRITICAL"
+  }
+ ]
+}

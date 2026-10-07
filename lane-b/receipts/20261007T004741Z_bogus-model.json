@@ -1,0 +1,18 @@
+{
+  "schema": "laneb/or-receipt@1",
+  "label": "bogus-model",
+  "claimant": "openrouter.ai (EXTERNAL \u2014 evidence source, NOT authority)",
+  "inference": {
+    "model_requested": "totally-bogus-model-xyz-123",
+    "options_echo": {
+      "max_tokens": 8
+    },
+    "started_at_utc": "2026-10-07T00:47:40.719828+00:00",
+    "ended_at_utc": "2026-10-07T00:47:41.209912+00:00"
+  },
+  "verdict": "REJECT",
+  "rejection": {
+    "reason": "transport/http status 400 (fail-closed)",
+    "response_snippet": "{\"error\": {\"message\": \"totally-bogus-model-xyz-123 is not a valid model ID\", \"code\": 400}, \"user_id\": \"user_3E6Dbyh7DQVJ265vIATimYb3DXi\"}"
+  }
+}

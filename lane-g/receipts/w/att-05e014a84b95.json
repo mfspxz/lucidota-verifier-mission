@@ -1,0 +1,27 @@
+{
+ "attack_id": "W-08",
+ "attack_name": "missing-witness execution record (no promotion)",
+ "battery_verdict": "PASS",
+ "expected": "REJECT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "W-MISSING",
+    "holds": false,
+    "note": "W-MISSING: execution record is runner-verified but UNWITNESSED \u2014 the executor cannot witness its own execution. No promotion to WITNESSED."
+   }
+  ],
+  "evidence_kind": "ASSERTION",
+  "exp_id": "exp-1",
+  "result": "REJECT",
+  "timestamp": "2026-10-07T16:10:31Z",
+  "tool": "witness.verify",
+  "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
+  "witnessed": false
+ }
+}

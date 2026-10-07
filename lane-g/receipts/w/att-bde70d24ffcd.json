@@ -1,0 +1,42 @@
+{
+ "attack_id": "W-02",
+ "attack_name": "compromised runner key as witness (unpinned witness_id)",
+ "battery_verdict": "PASS",
+ "expected": "UNKNOWN",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-evil -> this execution"
+   },
+   {
+    "check": "W-UNKNOWN",
+    "holds": false,
+    "note": "W-UNKNOWN: witness 'wit-evil' is not a provisioned trust root \u2014 the verifier cannot consult an unprovisioned witness channel. Never ESTABLISHED."
+   }
+  ],
+  "evidence_kind": "UNKNOWN",
+  "exp_id": "exp-1",
+  "result": "UNKNOWN",
+  "timestamp": "2026-10-07T16:10:31Z",
+  "tool": "witness.verify",
+  "witness_note": "UNKNOWN is not ESTABLISHED. The verifier could not determine the witness channel; the record is not promoted.",
+  "witnessed": false
+ }
+}

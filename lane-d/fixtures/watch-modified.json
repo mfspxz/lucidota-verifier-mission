@@ -1,0 +1,1 @@
+{"object":{"apiVersion":"v1","kind":"Pod","metadata":{"name":"web-7d4f-abc12","namespace":"default","resourceVersion":"1105","uid":"uid-pod-1"},"status":{"phase":"Running"}},"type":"MODIFIED"}

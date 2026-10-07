@@ -1,0 +1,52 @@
+{
+ "attack_id": "W-03",
+ "attack_name": "witness/executor collusion (same key, both roles)",
+ "battery_verdict": "PASS",
+ "expected": "REJECT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-2 -> this execution"
+   },
+   {
+    "check": "witness registered",
+    "holds": true,
+    "note": "wit-2 pinned"
+   },
+   {
+    "check": "witness signature valid",
+    "holds": true,
+    "note": "wit-2 HMAC verified"
+   },
+   {
+    "check": "W-SELF",
+    "holds": false,
+    "note": "W-SELF: the executor cannot witness its own execution \u2014 witness channel is not independent of runner 'runner-1' (id or key material matches)."
+   }
+  ],
+  "evidence_kind": "ASSERTION",
+  "exp_id": "exp-1",
+  "result": "REJECT",
+  "timestamp": "2026-10-07T16:10:31Z",
+  "tool": "witness.verify",
+  "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
+  "witnessed": false
+ }
+}

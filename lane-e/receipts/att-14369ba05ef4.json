@@ -1,0 +1,106 @@
+{
+  "adapter": "nvidia-nras",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "3-part token, header/payload valid JSON",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "alg=ES384 pinned",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "ALG",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kid=nv-eat-kid-test-1 pinned",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "KID",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "ES384 valid under pinned kid=nv-eat-kid-test-1",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "SIGNATURE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "iss=https://nras.attestation.nvidia.com (pinned)",
+      "laws": [
+        1
+      ],
+      "node": "relate",
+      "stage": "ISSUER",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "eat_nonce does not bind to our challenge (L2: replayed/caller-minted blob rejected)",
+      "laws": [
+        2
+      ],
+      "node": "relate",
+      "stage": "NONCE",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment or policy. (L3: observation doesn't create authority.)",
+    "value": {}
+  },
+  "established": {
+    "establishes": [
+      "SIGNATURE_VALID",
+      "ISSUER_PINNED"
+    ]
+  },
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: NONCE failed (eat_nonce does not bind to our challenge (L2: replayed/caller-minted blob rejected))",
+    "observe": "token parsed: header/payload/signature separated",
+    "record": "ES384 signature recorded valid under pinned kid=nv-eat-kid-test-1"
+  },
+  "receipt_id": "att-14369ba05ef4",
+  "receipt_sig": "d544a7dbf099f1420ca56e036b9cfad3a06adb5f97bbc45ffbfac2f2437bf4f6",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "trust_domain": "nvidia-nras-test",
+  "ts": 1760000000
+}

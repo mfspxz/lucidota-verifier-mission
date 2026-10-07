@@ -1,0 +1,139 @@
+{
+  "schema": "laneb/or-receipt@1",
+  "label": "structured-output",
+  "claimant": "openrouter.ai (EXTERNAL \u2014 evidence source, NOT authority)",
+  "inference": {
+    "model_requested": "nvidia/nemotron-3.5-lightning:free",
+    "options_echo": {
+      "max_tokens": 64,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "city",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "pop": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "city",
+              "pop"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "started_at_utc": "2026-10-07T00:46:47.903947+00:00",
+    "ended_at_utc": "2026-10-07T00:46:51.785313+00:00"
+  },
+  "verdict": "EVIDENCE_CAPTURED",
+  "response": {
+    "http_status": 200,
+    "latency_s": 3.88,
+    "request_id_header": null,
+    "generation_id": "gen-1791334009-EDazxgX0NmLFg8yf7fzX",
+    "response_model_claimed": "nvidia/nemotron-3.5-lightning:free",
+    "finish_reason": "length",
+    "content_present": true,
+    "content_len": 229,
+    "tool_calls_present": false,
+    "usage_reported": {
+      "prompt_tokens": 30,
+      "completion_tokens": 64,
+      "total_tokens": 94,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 60,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "headers_redacted": {
+      "date": "Wed, 07 Oct 2026 00:46:49 GMT",
+      "content-type": "application/json",
+      "cf-ray": "a468e4144c9a0dfd-SJC",
+      "server": "cloudflare",
+      "server-timing": "cfEdge;dur=3,cfOrigin;dur=0,cfWorker;dur=143",
+      "access-control-allow-origin": "*",
+      "x-generation-id": "gen-1791334009-EDazxgX0NmLFg8yf7fzX",
+      "access-control-expose-headers": "X-Generation-Id,X-Provider-Name,request-id,cf-ray",
+      "set-cookie": "<redacted>",
+      "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+      "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    }
+  },
+  "corroboration": {
+    "available": true,
+    "query_attempts": [
+      0,
+      4,
+      10
+    ],
+    "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+    "provider_name": "Nvidia",
+    "tokens_prompt": 13,
+    "tokens_completion": 120,
+    "native_tokens_prompt": 30,
+    "native_tokens_completion": 64,
+    "total_cost": 0,
+    "upstream_inference_cost": 0,
+    "finish_reason": "length",
+    "native_finish_reason": "length",
+    "streamed": true,
+    "router": null,
+    "request_id": "req-1791334009-b5ameWziI2OJKj5ao6uZ",
+    "upstream_id_present": true,
+    "created_at": "2026-10-07T00:46:49.008Z",
+    "native_billed_mismatch": true
+  },
+  "identity": {
+    "model_requested": "nvidia/nemotron-3.5-lightning:free",
+    "model_claimed_in_response": "nvidia/nemotron-3.5-lightning:free",
+    "model_claimed_in_generation_record": "nvidia/nemotron-3.5-lightning-20260807:free",
+    "requested_matches_response": true,
+    "response_matches_generation_record": false,
+    "identity_divergence": true
+  },
+  "tokens": {
+    "prompt": 30,
+    "completion": 64,
+    "total": 94,
+    "provenance": "REPORTED by OpenRouter in response body; NOT independently verified; cannot be audited against the real run.",
+    "cost_claimed": 0
+  },
+  "trust_answers": {
+    "who_claims": "OpenRouter API (external commercial provider)",
+    "what_signed_or_recorded": "nothing cryptographically signed; generation id + second-record lookup are server-asserted records",
+    "independently_verifiable": "NO for model-that-ran and token truth; PARTIAL for cost (account credit endpoint, same trust root)",
+    "trust_root": "OpenRouter account/edge \u2014 same party that claims",
+    "establishes": "OpenRouter accepted request R and returned response S under generation id G",
+    "does_NOT_establish": [
+      "the named model actually executed",
+      "token counts are true",
+      "spend is zero (corroborated only via same provider)"
+    ],
+    "can_we_say_NO": "YES \u2014 to any claim requiring the model to be proven as the executing model, or usage to be proven true. We must refuse promotion of REPORTED usage to VERIFIED usage."
+  }
+}

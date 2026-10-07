@@ -1,0 +1,23 @@
+{
+  "schema": "laneb/or-receipt@1",
+  "label": "web-search-plugin",
+  "claimant": "openrouter.ai (EXTERNAL \u2014 evidence source, NOT authority)",
+  "inference": {
+    "model_requested": "nvidia/nemotron-3.5-lightning:free",
+    "options_echo": {
+      "max_tokens": 128,
+      "plugins": [
+        {
+          "id": "web"
+        }
+      ]
+    },
+    "started_at_utc": "2026-10-07T00:47:16.050105+00:00",
+    "ended_at_utc": "2026-10-07T00:47:16.468264+00:00"
+  },
+  "verdict": "REJECT",
+  "rejection": {
+    "reason": "transport/http status 403 (fail-closed)",
+    "response_snippet": "{\"error\": {\"message\": \"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/280597d9909bbbcc27b2ace3ce5a77137db4ef2f81fb4b022b1c87649d3f4196\", \"code\": 403}}"
+  }
+}

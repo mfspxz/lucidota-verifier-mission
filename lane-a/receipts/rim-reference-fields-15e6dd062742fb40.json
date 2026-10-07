@@ -1,0 +1,13 @@
+{
+  "body": {
+    "does_not_establish": "RIM validation is NRAS-absorbed and unverified here; rim_bundle_id and rim_measurement_ref are caller-declared identifiers (CLAIMED), never verifier-derived (ESTABLISHED). This lane performs no CoRIM/CBOR/COSE validation and holds no pinned RIM trust anchor.",
+    "rim_bundle_id": "NV_GPU_DRIVER_GH100_595.71.05",
+    "rim_claim_kind": "CLAIMED",
+    "rim_domain_status": "BOUNDARY_UNVERIFIED",
+    "rim_measurement_ref": "meas-GH100-595.71.05",
+    "rim_provenance": "NRAS-claimed server-side (SECONDARY claim from the probe report, NOT independently verified); no direct RIM observation in this lane"
+  },
+  "receipt_kind": "rim-reference-fields",
+  "sha256": "15e6dd062742fb402b5781078cc4b0b0d05b9041f17f65f32ef2cb1c9c97c1d0",
+  "ts": "2026-10-07T06:31:08.028045+00:00"
+}

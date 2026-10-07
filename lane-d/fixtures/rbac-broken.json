@@ -1,0 +1,1 @@
+[{"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"name":"broken-binding","resourceVersion":"2004","uid":"uid-crb-bad"}}]

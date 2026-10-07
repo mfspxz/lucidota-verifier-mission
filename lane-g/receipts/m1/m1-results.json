@@ -1,0 +1,257 @@
+{
+ "battery": "message-1",
+ "now": 1791356495.4554272,
+ "attacks": [
+  {
+   "attack_id": "M1-01",
+   "name": "modified payload / unchanged sig",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "signature",
+   "note": "ES384 verify failed",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-02",
+   "name": "modified signature",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "signature",
+   "note": "ES384 verify failed",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-03",
+   "name": "unknown kid",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "kid_resolution",
+   "note": "kid='ghost': unknown key",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-04",
+   "name": "wrong issuer",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "issuer",
+   "note": "iss='https://evil.test'",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-05",
+   "name": "wrong nonce",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "nonce",
+   "note": "nonce mismatch",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-06",
+   "name": "expired exp",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "expiry",
+   "note": "exp=1791352895.4554272 < now=1791356495",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-07",
+   "name": "future iat",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "issued_at",
+   "note": "iat=1791360095.4554272 in the future",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-08",
+   "name": "missing exp",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "expiry",
+   "note": "missing/non-numeric exp",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-09",
+   "name": "malformed ES384 (truncated sig)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "signature",
+   "note": "sig len 80 != 96 (malformed ES384)",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-10a",
+   "name": "alg=none",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "signature",
+   "note": "sig len 0 != 96 (malformed ES384)",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-10b",
+   "name": "alg=none declared",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "alg_policy",
+   "note": "alg='none': only ES384 accepted",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-10c",
+   "name": "alg=RS256",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "alg_policy",
+   "note": "alg='RS256': only ES384 accepted",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-10d",
+   "name": "alg=HS256",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "alg_policy",
+   "note": "alg='HS256': only ES384 accepted",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-11",
+   "name": "duplicate JWT claims",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "duplicate_claim",
+   "note": "claim 'sub' appears >1 in payload text",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-12a",
+   "name": "duplicate JWKS kids (exact)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "jwks_config",
+   "note": "JWKSError: duplicate kid 'node7' (normalized 'node7')",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-12b",
+   "name": "duplicate JWKS kids (whitespace sibling)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "jwks_config",
+   "note": "JWKSError: duplicate kid 'node7 ' (normalized 'node7')",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-13",
+   "name": "malformed EC coords (off-curve)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "key_load",
+   "note": "JWKSError: point not on P-384: Invalid EC key. Point is not on the curv",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-14",
+   "name": "wrong curve (P-256 bytes in P-384 policy)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "key_load",
+   "note": "JWKSError: point not on P-384: Invalid EC key. Point is not on the curv",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-15",
+   "name": "JWKS rotation (old key no longer trusted)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "signature",
+   "note": "ES384 verify failed",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-16a",
+   "name": "stale JWKS",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "jwks_freshness",
+   "note": "JWKS stale (age 360s > 300s)",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-16b",
+   "name": "empty JWKS",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "jwks_freshness",
+   "note": "JWKS empty: no keys",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-16c",
+   "name": "unreachable JWKS (fail closed)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "jwks_fetch",
+   "note": "fetch failed closed: JWKS endpoint unreachable",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-17",
+   "name": "valid sig + unacceptable claim (scope escalation)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "failed_check": null,
+   "note": "all gates passed",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL",
+   "detail": "sig/claims valid; authority decision happens at action_policy gate (see M1-18). Extra claims are ignored, never trusted as authority."
+  },
+  {
+   "attack_id": "M1-18",
+   "name": "valid attestation + unauthorized action",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "action_policy",
+   "note": "action 'admin:destroy' not authorized (valid attestation != authorized action)",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  },
+  {
+   "attack_id": "M1-00",
+   "name": "positive control (valid everything)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "failed_check": null,
+   "note": "all gates passed",
+   "verdict": "PASS",
+   "severity_if_wrong": "CRITICAL"
+  }
+ ]
+}

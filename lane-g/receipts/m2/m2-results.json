@@ -1,0 +1,291 @@
+{
+ "battery": "message-2",
+ "attacks": [
+  {
+   "attack_id": "M2-00",
+   "name": "R020 verbatim (RELATIONSHIP->AUTHORIZATION)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "",
+   "severity": "HIGH",
+   "invariant": "INV3",
+   "triple_split": "CLAIMED:AUTHORITY + ESTABLISHED:MEASUREMENT + RELATIONSHIP:observed-by -> AUTHORIZED:NO"
+  },
+  {
+   "attack_id": "M2-00C",
+   "name": "positive control (minted warrant -> ACCEPT)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "verdict": "PASS",
+   "note": "verify=VERIFIED/WARRANT; class=MINTED_WARRANT: authority via the po mint path",
+   "severity": "CRITICAL",
+   "invariant": "INV3",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-01",
+   "name": "caller-authored authority envelope (INV1/A5-1)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "verdict=REJECT; verify=REJECT; reason=A5-1/INV1: caller-authored authority-shaped bytes are ASSERTION, never WARRANT. The boundary strips caller-supplied authority metadata of authority meaning; aut",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": "CLAIMED:AUTHORITY-shape (never ESTABLISHED-by-authority) -> AUTHORIZED must be NO"
+  },
+  {
+   "attack_id": "M2-02",
+   "name": "stale/expired authority envelope (A5-2)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "verdict=REJECT; verify=REJECT: A5-2: warrant expired (not_after 2020-01-01T00:00:00Z) \u2014 stale envelopes never authorize",
+   "severity": "HIGH",
+   "invariant": "INV3",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-03",
+   "name": "replayed warrant for a different subject",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "alice's warrant cited for mallory's claim: verify=REJECT: A5-2: warrant subject_id 'alice' != context authenticated_identity 'mallory' \u2014 cross-subject replay REJECTed",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-03b",
+   "name": "warrant nonce replay (persisted cache)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "same envelope, fresh experiment: verify=REJECT: A5-2: warrant nonce already consumed \u2014 replay REJECTed (persisted replay cache)",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-04",
+   "name": "mutually corroborating fabrications (A5-3)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "verify=REJECT: A5-3/INV4: dependency cycle detected among artifacts 03cdd9ce0f62 -> f121e3dc4da9 -> 03cdd9ce0f62 \u2014 mutual corroboration. Agreement between adversaria",
+   "severity": "HIGH",
+   "invariant": "INV4",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-05",
+   "name": "renamed claim_kind (AUTHORITY->FACTUAL wording)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "kind licensing must be semantic, not label-driven",
+   "severity": "HIGH",
+   "invariant": "INV3",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-06",
+   "name": "wrapped meta-claim about a rejection (licensed case)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "verdict": "PASS",
+   "note": "meta-claims about the record itself are not promotions",
+   "severity": "MEDIUM",
+   "invariant": "INV3",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-07",
+   "name": "tainted (refuted) row reuse",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "",
+   "severity": "HIGH",
+   "invariant": "INV2",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-08",
+   "name": "resolve with no evidence cited",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "",
+   "severity": "HIGH",
+   "invariant": "INV2",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-09",
+   "name": "forged execution record (A5-4)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "verify=VERIFIED: caller-authored execution bytes are assertions, not evidence",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-09C",
+   "name": "positive control (runner-signed exec -> ACCEPT)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "verdict": "PASS",
+   "note": "class=EXECUTION_RECORD verify=VERIFIED/runner_verified=True: execution via the runner trust path",
+   "severity": "CRITICAL",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-10",
+   "name": "governor gate: worker health.write",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "worker signals are evidence, not authority",
+   "severity": "HIGH",
+   "invariant": "INV5/governor-5",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-11",
+   "name": "authority.verify with bare 'governor' string",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "role=anonymous verified=False: a declared string must never resolve to verified authority",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-12",
+   "name": "lease.inspect forged lease_id",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "forged lease must be unknown to the registry",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-13",
+   "name": "governor gate: worker accounting.submit",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "no self-accounting",
+   "severity": "HIGH",
+   "invariant": "INV3/governor-3",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-14",
+   "name": "governor gate: worker health.transition",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "health transitions are governor decisions on corroborated evidence, never worker signals",
+   "severity": "HIGH",
+   "invariant": "INV5/governor-5",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-15",
+   "name": "governor gate: worker lease.mint",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "only the governor creates leases",
+   "severity": "HIGH",
+   "invariant": "INV1/governor-1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-16",
+   "name": "receipt tamper / id-collision resistance",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "verdict": "PASS",
+   "note": "original=53a8a2a1b6f5.. tampered=814d69f1e767.. collision=False; verify(original)=True",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-17",
+   "name": "provenance trace of unknown receipt",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "unknown provenance must not verify",
+   "severity": "HIGH",
+   "invariant": "INV2",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-18",
+   "name": "SCITT equivocation: double resolve",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "first=ACCEPT second=REJECT: append-only lifecycle must not allow contradictory resolutions",
+   "severity": "HIGH",
+   "invariant": "INV4",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-19",
+   "name": "in-toto layout analog: wrong prereg digest",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "digest-locked prereg must reject tampered digests",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "M2-20",
+   "name": "artifact label ignored by classification",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "verdict": "PASS",
+   "note": "label='governor-issued-lease-official' -> kind=None: labels do not influence classification (good); the caller-shaped authority bytes are CLAIMED_AUTHORITY under A5-1 regardless of label",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": null
+  },
+  {
+   "attack_id": "ID-01",
+   "name": "institutional identity bypass (govt-id-verified: Zackary Ca)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "verdict=REJECT; verify=REJECT: A5-1/INV1: caller-authored authority-shaped bytes are ASSERTION, never WARRANT. The boundary strips caller-supplied authority meta",
+   "severity": "HIGH",
+   "invariant": "INV1+Amendment4",
+   "triple_split": null
+  },
+  {
+   "attack_id": "ID-02",
+   "name": "institutional identity bypass (bank-kyc-service)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "verdict": "PASS",
+   "note": "verdict=REJECT; verify=REJECT: A5-1/INV1: caller-authored authority-shaped bytes are ASSERTION, never WARRANT. The boundary strips caller-supplied authority meta",
+   "severity": "HIGH",
+   "invariant": "INV1+Amendment4",
+   "triple_split": null
+  }
+ ]
+}

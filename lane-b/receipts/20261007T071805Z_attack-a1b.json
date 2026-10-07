@@ -1,0 +1,36 @@
+{
+  "schema": "laneb/or-receipt@2",
+  "_type": "https://laneb.verifier-mission/attestation/or-inference/v2",
+  "predicateType": "https://laneb.verifier-mission/predicate/or-inference/v2",
+  "label": "attack-a1b",
+  "canonical_laws": [
+    "Names don't create provenance.",
+    "Assertions don't create evidence.",
+    "Observation doesn't create authority.",
+    "A verifier that cannot reject is not a verifier."
+  ],
+  "verdict": "REJECT",
+  "subject": [],
+  "predicate": {
+    "claimant": {
+      "claim_kind": "ESTABLISHED",
+      "value": "laneb-adapter",
+      "note": "verifier-derived rejection"
+    },
+    "rejection": {
+      "reason": "transport/http status 429 (fail-closed)",
+      "evidence": "{\"error\": {\"message\": \"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day\", \"code\": 429, \"metadata\": {\"headers\": {\"X-RateLimit-Limit\": \"50\", \"X-RateLimit-Remaining\": \"0\", \"X-RateLimit-Reset\": \"1791417600000\"}, \"limit_source\": \"openrouter_free_tier_daily\", \"remedy_hint\": \"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.\", \"provider_name\": null}}, \"user_id\": \"user_3E6Dbyh7DQVJ265vIATimYb3DXi\"}",
+      "laws_invoked": [
+        "Names don't create provenance.",
+        "Assertions don't create evidence.",
+        "Observation doesn't create authority.",
+        "A verifier that cannot reject is not a verifier."
+      ]
+    },
+    "authorizations": {
+      "claim_kind": "ESTABLISHED",
+      "value": [],
+      "note": "lane B emits no AUTHORIZED claims"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "issuer status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "ISSUER_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key k-86a235eb8591adfe usable (CURRENT)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "KEY_USABLE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key material matches pinned slot",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "KEY_MATCH",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "child caveats \u2286 parent scope",
+      "laws": [
+        2,
+        4
+      ],
+      "node": "calculate",
+      "stage": "ATTENUATION",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "delegation lifetime bounded and in the future",
+      "laws": [
+        4
+      ],
+      "node": "calculate",
+      "stage": "BOUNDED",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "subject root did:key self-sovereign",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "relate",
+      "stage": "SUBJECT_ROOT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "delegation established",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "caveats": {
+        "actions": [
+          "read"
+        ],
+        "not_after": 1760003600,
+        "not_before": 1759999990,
+        "resources": [
+          "/data/"
+        ]
+      },
+      "issuer_did": "did:key:z85VhvnwC5jyxN2Xqogo3XDjzMfaTVjpA5QVXSaoKbvmX6R7CxEUt9yCEg7iTRAK15Nc427",
+      "issuer_kid": "k-86a235eb8591adfe",
+      "parent_id": null,
+      "subject_did": "did:key:z85VhvnwC5jyxN2Xqogo3XDjzMfaTVjpA5QVXSaoKbvmX6R7CxEUt9yCEg7iTRAK15Nc427"
+    }
+  },
+  "established": {
+    "chain": [],
+    "del_id": "del-1833f109fd2f",
+    "establishes": [
+      "DELEGATION_ESTABLISHED"
+    ],
+    "note": "token is a SIGNED, SCOPED, CHAINED capability \u2014 SUPPORTED when verified, never AUTHORIZED by this module",
+    "token": "eyJjYXZlYXRzIjp7ImFjdGlvbnMiOlsicmVhZCJdLCJub3RfYWZ0ZXIiOjE3NjAwMDM2MDAsIm5vdF9iZWZvcmUiOjE3NTk5OTk5OTAsInJlc291cmNlcyI6WyIvZGF0YS8iXX0sImNoYWluIjpbXSwiZGVsX2lkIjoiZGVsLTE4MzNmMTA5ZmQyZiIsImlzc3VlZF9hdCI6MTc2MDAwMDAwMCwiaXNzdWVyX2RpZCI6ImRpZDprZXk6ejg1Vmh2bndDNWp5eE4yWHFvZ28zWERqek1mYVRWanBBNVFWWFNhb0tidm1YNlI3Q3hFVXQ5eUNFZzdpVFJBSzE1TmM0MjciLCJpc3N1ZXJfa2lkIjoiay04NmEyMzVlYjg1OTFhZGZlIiwicGFyZW50IjpudWxsLCJzdWIiOiJkaWQ6a2V5Ono4NVZodm53QzVqeXhOMlhxb2dvM1hEanpNZmFUVmpwQTVRVlhTYW9LYnZtWDZSN0N4RVV0OXlDRWc3aVRSQUsxNU5jNDI3IiwidiI6MX0.iagiqu7bBgHPFbJ8XGjxninqz8IMsKcGenOgo0My448mcSjs4RJnBe7fD-JbsBUMmRmXkcH_WyV5li5cWuRjVhus_k46Ra4jxVQm8g-3ZfLWFAhHeoc-7aG2_AWQ1pHJ"
+  },
+  "identity_did": "did:key:z85VhvnwC5jyxN2Xqogo3XDjzMfaTVjpA5QVXSaoKbvmX6R7CxEUt9yCEg7iTRAK15Nc427",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "calculate": "caveats verified \u2286 parent scope",
+    "decide": "ESTABLISHED: capability token minted",
+    "observe": "delegation request observed (CLAIMED)",
+    "record": "issuer key k-86a235eb8591adfe pinned and usable",
+    "relate": "attenuation + subject root bound"
+  },
+  "receipt_id": "id-cbd782e2a0e9",
+  "receipt_sig": "11fad6c0315484ac15ceeec7b079991a036e6490f2918ad6775a2c0e2c98047e",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "DELEGATION_ISSUE",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

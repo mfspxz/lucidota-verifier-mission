@@ -1,0 +1,5 @@
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001fffff7ffff
+NoNewPrivs:	1
+Seccomp:	2
+Seccomp_filters:	4

@@ -1,0 +1,14 @@
+{
+  "body": {
+    "bundle_id": "NV_GPU_DRIVER_GH100_595.71.05",
+    "bundle_sha256": "c48be0099dd47d374931f73609c9f4d0ba1132594f1df94cca01238c3a0c1884",
+    "detail": "no trust anchor configured; cannot establish provenance of the RIM bundle specimen. RIM trust anchors are unpinned in this lane (BOUNDARY_UNVERIFIED).",
+    "does_not_establish": "RIM validation is NRAS-absorbed and unverified here; rim_bundle_id and rim_measurement_ref are caller-declared identifiers (CLAIMED), never verifier-derived (ESTABLISHED). This lane performs no CoRIM/CBOR/COSE validation and holds no pinned RIM trust anchor.",
+    "domain_status": "BOUNDARY_UNVERIFIED",
+    "reason_code": "RIM_NO_TRUST_ANCHOR",
+    "rim_claim_kind": "CLAIMED"
+  },
+  "receipt_kind": "rim-ingest-reject",
+  "sha256": "e98a4597ba7497556c7e69628b8f0e6fcd8a124defffb66264de05b775c74237",
+  "ts": "2026-10-07T06:31:08.027032+00:00"
+}

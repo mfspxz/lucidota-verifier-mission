@@ -1,0 +1,13 @@
+{
+  "verifier": "lane-d-doctrine/1.0",
+  "verdicts": 30,
+  "by_status": {
+    "CLAIMED": 7,
+    "REJECT": 13,
+    "ESTABLISHED": 7,
+    "STALE": 1,
+    "SKEW": 1,
+    "UNKNOWN": 1
+  },
+  "authorized_emitted": false
+}

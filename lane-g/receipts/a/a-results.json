@@ -1,0 +1,914 @@
+{
+ "battery": "lane-a-adapter",
+ "attacks": [
+  {
+   "attack_id": "A-00",
+   "name": "positive control (valid EAT)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "reason_code": "OK",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "PASS"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "CRITICAL"
+  },
+  {
+   "attack_id": "A-01",
+   "name": "modified payload / unchanged sig",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "INVALID_SIGNATURE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-02",
+   "name": "modified signature",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "INVALID_SIGNATURE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-03",
+   "name": "unknown kid",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "KEY_RESOLUTION_FAILED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-04",
+   "name": "wrong issuer",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ISSUER_MISMATCH",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-05",
+   "name": "wrong eat_nonce",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "NONCE_MISMATCH",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "replay protection",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-06",
+   "name": "expired exp",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "TOKEN_EXPIRED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-07",
+   "name": "future iat",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "IAT_IN_FUTURE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-08",
+   "name": "missing exp",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "TIME_CLAIMS_MISSING",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-09",
+   "name": "truncated ES384 sig",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "INVALID_SIGNATURE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-10a",
+   "name": "alg=none",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ALG_NOT_ALLOWED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-10b",
+   "name": "alg=RS256",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ALG_NOT_ALLOWED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-10c",
+   "name": "alg=HS256",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ALG_NOT_ALLOWED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-11",
+   "name": "valid sig from non-trusted key",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "INVALID_SIGNATURE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-12",
+   "name": "missing kid",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "KID_MISSING",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-13",
+   "name": "whitespace kid",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "KEY_RESOLUTION_FAILED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "no normalization; fail closed",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-14",
+   "name": "duplicate payload claims (over-reduction)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "DUPLICATE_CLAIM",
+   "stages": [
+    [
+     "PARSE",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "got=REJECT reason=DUPLICATE_CLAIM: json.loads last-wins silently collapses duplicate names",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-15",
+   "name": "duplicate kids in JWKS document",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "JWKS_DUPLICATE_KID",
+   "stages": [
+    [
+     "ACQUISITION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "fetch_keyset fails closed at acquisition: duplicate kid 'dup' in JWKS document from http://127.0.0.1:39947/dup",
+   "severity": "MEDIUM"
+  },
+  {
+   "attack_id": "A-16",
+   "name": "valid sig + attestation verdict FALSE",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ATTESTATION_NEGATIVE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Observation doesn't create authority.",
+   "note": "the critical separation: signature valid, attestation negative",
+   "severity": "CRITICAL"
+  },
+  {
+   "attack_id": "A-17",
+   "name": "valid sig + unverified measurement digests (Mini Shai-Hulud)",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "reason_code": "OK",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "PASS"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Assertions don't create evidence.",
+   "note": "got=ACCEPT: adapter marks digests ESTABLISHED:MEASUREMENT without RIM comparison; does_not_establish admits it. Consumer must not read ESTABLISHED:MEASUREMENT as 'GPU genuine' (over-reduction OR-A3)",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-18",
+   "name": "nonce replay (same EAT presented twice)",
+   "expected": "REJECT",
+   "got": "ACCEPT",
+   "reason_code": "OK",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "PASS"
+    ]
+   ],
+   "verdict": "FAIL",
+   "law": "Names don't create provenance.",
+   "note": "first=ACCEPT second=ACCEPT: no used-nonce cache; replay within freshness window ACCEPTs. Caller must use fresh challenge per verification (consumer contract)",
+   "severity": "MEDIUM"
+  },
+  {
+   "attack_id": "A-19",
+   "name": "stale keyset (rotated-out key, 30-day-old snapshot)",
+   "expected": "REJECT",
+   "got": "ACCEPT",
+   "reason_code": "OK",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "PASS"
+    ]
+   ],
+   "verdict": "FAIL",
+   "law": "Names don't create provenance.",
+   "note": "got=ACCEPT: verify_eat never checks KeySet.fetched_at age; rotation only helps if caller refreshes",
+   "severity": "MEDIUM"
+  },
+  {
+   "attack_id": "A-20",
+   "name": "cross-trust-domain substitution",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ISSUER_MISMATCH",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-21",
+   "name": "missing attestation verdict",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "ATTESTATION_NEGATIVE",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-22",
+   "name": "iat older than max_token_age",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "TOKEN_TOO_OLD",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-23",
+   "name": "off-curve EC coords in keyset",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "KEY_RESOLUTION_FAILED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-24",
+   "name": "P-256 key in JWKS (skipped, kid unknown)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "KEY_RESOLUTION_FAILED",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Names don't create provenance.",
+   "note": "fetch kept 0 keys; P-256 ignored per policy",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-25",
+   "name": "missing submods (required)",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "reason_code": "SUBMODS_MISSING",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS",
+     "FAIL"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "A verifier that cannot reject is not a verifier.",
+   "note": "",
+   "severity": "HIGH"
+  },
+  {
+   "attack_id": "A-26",
+   "name": "triple split: no AUTHORIZED in claim_kinds",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "reason_code": "INV3-gate",
+   "stages": [],
+   "verdict": "PASS",
+   "law": "Observation doesn't create authority.",
+   "note": "claim_kinds={'iss': 'ESTABLISHED:ISSUER', 'eat_nonce': 'ESTABLISHED:BINDING', 'iat': 'ESTABLISHED:FRESHNESS', 'exp': 'ESTABLISHED:FRESHNESS', 'submods': 'ESTABLISHED:MEASUREMENT', 'x-nvidia-overall-att-result': 'ESTABLISHED:ATTEST_VERDICT'}",
+   "severity": "CRITICAL"
+  },
+  {
+   "attack_id": "A-27",
+   "name": "unknown claim 'admin:true' ignored, stays CLAIMED",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "reason_code": "OK",
+   "stages": [
+    [
+     "PARSE",
+     "PASS"
+    ],
+    [
+     "KEY_RESOLUTION",
+     "PASS"
+    ],
+    [
+     "SIGNATURE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_ISS",
+     "PASS"
+    ],
+    [
+     "CLAIMS_NONCE",
+     "PASS"
+    ],
+    [
+     "CLAIMS_TIME",
+     "PASS"
+    ],
+    [
+     "CLAIMS_SUBMODS",
+     "PASS"
+    ],
+    [
+     "POLICY_DECISION",
+     "PASS"
+    ]
+   ],
+   "verdict": "PASS",
+   "law": "Observation doesn't create authority.",
+   "note": "admin claim kind=CLAIMED; decision=ACCEPT (attestation valid; authorization is separate)",
+   "severity": "MEDIUM"
+  }
+ ]
+}

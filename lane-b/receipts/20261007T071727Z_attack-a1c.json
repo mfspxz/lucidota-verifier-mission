@@ -1,0 +1,36 @@
+{
+  "schema": "laneb/or-receipt@2",
+  "_type": "https://laneb.verifier-mission/attestation/or-inference/v2",
+  "predicateType": "https://laneb.verifier-mission/predicate/or-inference/v2",
+  "label": "attack-a1c",
+  "canonical_laws": [
+    "Names don't create provenance.",
+    "Assertions don't create evidence.",
+    "Observation doesn't create authority.",
+    "A verifier that cannot reject is not a verifier."
+  ],
+  "verdict": "REJECT",
+  "subject": [],
+  "predicate": {
+    "claimant": {
+      "claim_kind": "ESTABLISHED",
+      "value": "laneb-adapter",
+      "note": "verifier-derived rejection"
+    },
+    "rejection": {
+      "reason": "transport/http status 404 (fail-closed)",
+      "evidence": "{\"error\": {\"message\": \"This model is unavailable for free. The paid version is available now - use this slug instead: nvidia/nemotron-3.5-lightning\", \"code\": 404, \"metadata\": {\"routing_funnel\": [{\"step\": \"Initial Endpoints\", \"endpoint_count\": 1}, {\"step\": \"Filter by Fallback\", \"endpoint_count\": 0}], \"failed_routing_step\": \"Filter by Fallback\"}}, \"user_id\": \"user_3E6Dbyh7DQVJ265vIATimYb3DXi\"}",
+      "laws_invoked": [
+        "Names don't create provenance.",
+        "Assertions don't create evidence.",
+        "Observation doesn't create authority.",
+        "A verifier that cannot reject is not a verifier."
+      ]
+    },
+    "authorizations": {
+      "claim_kind": "ESTABLISHED",
+      "value": [],
+      "note": "lane B emits no AUTHORIZED claims"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "token parses",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer identity known",
+      "laws": [
+        1
+      ],
+      "node": "relate",
+      "stage": "ISSUER",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "delegation signature invalid",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "SIGNATURE",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "action": "admin",
+      "expected_subject": "did:key:z85VhkyND44ApaFQhTfVk2riA9MM2MTTdHbQS8emkBBMb8gvngJTYr5Ca135qbNbdEPu11f",
+      "resource": "/data/f"
+    }
+  },
+  "established": {},
+  "identity_did": "",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: SIGNATURE failed",
+    "observe": "delegation token observed"
+  },
+  "receipt_id": "id-ac4672368e2d",
+  "receipt_sig": "3475ff8d3b2c92dde3db8f9e932609bc97d1b562deb70a771fa4bc622042ba88",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "UNSUPPORTED",
+  "transition": "DELEGATION_VERIFY",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

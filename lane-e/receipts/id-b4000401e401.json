@@ -1,0 +1,106 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "identity known, status=COMPROMISED",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "path wot-quorum (vouch-quorum) was pre-registered",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "PATH_PREREGISTERED",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "recovery key on-curve and fresh",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "NEW_KEY_VALID",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "vouch quorum met: 2/2 (web-of-trust relationship evidence)",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "RECOVERY_PROOF",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "recovery established",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85VhuHpbpDmemHBo6ukrGWB4zPQZthQvqrfUXbtgQpEYCXFHcC7WzGJfUvoWn9Nf1VMkPt",
+      "path_id": "wot-quorum"
+    }
+  },
+  "established": {
+    "compromised_keys_still_compromised": [
+      "k-57ad1000563cfd3a"
+    ],
+    "establishes": [
+      "RECOVERY_ESTABLISHED"
+    ],
+    "new_kid": "k-cd6237e6137758aa",
+    "note": "recovery issues a NEW key; compromised keys are never resurrected"
+  },
+  "identity_did": "did:key:z85VhuHpbpDmemHBo6ukrGWB4zPQZthQvqrfUXbtgQpEYCXFHcC7WzGJfUvoWn9Nf1VMkPt",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "ESTABLISHED: recovery via pre-registered path wot-quorum; new key CURRENT"
+  },
+  "receipt_id": "id-b4000401e401",
+  "receipt_sig": "74ae3d54396731be5f66403df4fbf970f35473f7768f65ea0c2971c48b357147",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "RECOVERY",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

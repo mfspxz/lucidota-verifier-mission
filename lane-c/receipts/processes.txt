@@ -1,0 +1,6 @@
+root           1       0 /usr/lib/systemd/systemd
+root          17       1 /usr/lib/systemd/systemd-journald
+root          67       0 /opt/hatch/bin/hatch daemon --runtime-cell-leader=2144
+root         723       0 /opt/hatch/bin/hatch-execd --runtime-cell-leader=2144
+root        7434     723 /bin/bash --norc --noprofile -c umask 0007; DIR="$HOME/workspace/goals/cute-tentacle-cloud-city-autonomous-build/files/full-build-rfc-2026-10-06" bun run "/opt/hatch/skills/artifacts/scripts/render_audit.mjs" --html "$DIR/.src/index.html" --pdf "$DIR/full-build-rfc-2026-10-06.pdf" --page-selector ".page" --fonts "Noto Sans:400,Noto Sans:700,Liberation Mono:400,Liberation Mono:700" --require-geometry --require-text-floor --require-image-resolution --hermetic --gate 2>&1 | tail -n 40
+root        7597      67 find /home/hatch/workspace/goals -maxdepth 8 -type f -printf %T@\t%s\t%p\0

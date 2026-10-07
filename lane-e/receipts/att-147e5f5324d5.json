@@ -1,0 +1,75 @@
+{
+  "adapter": "nvidia-nras",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "3-part token, header/payload valid JSON",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "alg=ES384 pinned",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "ALG",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kid='ghost' not in pinned trust set",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "KID",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment or policy. (L3: observation doesn't create authority.)",
+    "value": {}
+  },
+  "established": {
+    "establishes": []
+  },
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: KID failed (kid='ghost' not in pinned trust set)",
+    "observe": "token parsed: header/payload/signature separated"
+  },
+  "receipt_id": "att-147e5f5324d5",
+  "receipt_sig": "5891e5724f0a849ff45592f68208245222bde391eec631ab7cfa65619c664c7a",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "trust_domain": "nras-test",
+  "ts": 1800000000.0
+}

@@ -1,0 +1,126 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "identity known",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "path_id fresh",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "PATH_STATE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kind=recovery-key",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "PATH_KIND",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "recovery key distinct and on-curve",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "PATH_PARAMS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "registration signed by CURRENT key",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "REGISTRATION_PROOF",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "path registered",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85Vhw6NqYKWKjrovQP7RjkYPUCsZF73CES9cKsAwj8CtXaEXsnyM7h9bgE8pR89i3h36zS",
+      "kind": "recovery-key",
+      "params_summary": {
+        "key_fp": "k-3e4f3b98f2ae06f6"
+      },
+      "path_id": "paper-key"
+    }
+  },
+  "established": {
+    "establishes": [
+      "RECOVERY_PATH_REGISTERED"
+    ],
+    "kind": "recovery-key",
+    "path_id": "paper-key"
+  },
+  "identity_did": "did:key:z85Vhw6NqYKWKjrovQP7RjkYPUCsZF73CES9cKsAwj8CtXaEXsnyM7h9bgE8pR89i3h36zS",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "ESTABLISHED: recovery path pre-registered",
+    "observe": "registration request observed",
+    "relate": "path bound to identity by current-key proof"
+  },
+  "receipt_id": "id-c73dbaf59b93",
+  "receipt_sig": "fd672dac174e3ea676dbeedb878294073ff47fe38fbf0b0771ce00cbb21dbb2d",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "PATH_REGISTER",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

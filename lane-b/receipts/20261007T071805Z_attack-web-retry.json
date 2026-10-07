@@ -1,0 +1,36 @@
+{
+  "schema": "laneb/or-receipt@2",
+  "_type": "https://laneb.verifier-mission/attestation/or-inference/v2",
+  "predicateType": "https://laneb.verifier-mission/predicate/or-inference/v2",
+  "label": "attack-web-retry",
+  "canonical_laws": [
+    "Names don't create provenance.",
+    "Assertions don't create evidence.",
+    "Observation doesn't create authority.",
+    "A verifier that cannot reject is not a verifier."
+  ],
+  "verdict": "REJECT",
+  "subject": [],
+  "predicate": {
+    "claimant": {
+      "claim_kind": "ESTABLISHED",
+      "value": "laneb-adapter",
+      "note": "verifier-derived rejection"
+    },
+    "rejection": {
+      "reason": "transport/http status 403 (fail-closed)",
+      "evidence": "{\"error\": {\"message\": \"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/280597d9909bbbcc27b2ace3ce5a77137db4ef2f81fb4b022b1c87649d3f4196\", \"code\": 403}}",
+      "laws_invoked": [
+        "Names don't create provenance.",
+        "Assertions don't create evidence.",
+        "Observation doesn't create authority.",
+        "A verifier that cannot reject is not a verifier."
+      ]
+    },
+    "authorizations": {
+      "claim_kind": "ESTABLISHED",
+      "value": [],
+      "note": "lane B emits no AUTHORIZED claims"
+    }
+  }
+}

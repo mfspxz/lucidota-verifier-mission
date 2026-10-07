@@ -1,0 +1,92 @@
+{
+  "probe": "phase2-capabilities",
+  "items": [
+    {
+      "name": "anthropic-compat /api/v1/messages",
+      "status": 200,
+      "finding": "200 with Anthropic-shaped body",
+      "body_keys": [
+        "id",
+        "type",
+        "role",
+        "container",
+        "content",
+        "model",
+        "stop_reason",
+        "stop_details",
+        "stop_sequence",
+        "usage",
+        "context_management",
+        "provider"
+      ]
+    },
+    {
+      "name": "anthropic-compat (second call, shape check)",
+      "status": 200,
+      "model_in_body": "nvidia/nemotron-3.5-lightning:free"
+    },
+    {
+      "name": "tool calls",
+      "verdict": "EVIDENCE_CAPTURED",
+      "tool_calls_present": false,
+      "identity_divergence": true,
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004645Z_tool-calls.json"
+    },
+    {
+      "name": "structured output",
+      "verdict": "EVIDENCE_CAPTURED",
+      "finish_reason": "length",
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004708Z_structured-output.json"
+    },
+    {
+      "name": "streaming SSE",
+      "chunks_received": 12,
+      "done_marker": false,
+      "model_claimed_in_chunk": "nvidia/nemotron-3.5-lightning:free",
+      "usage_in_stream": false
+    },
+    {
+      "name": "interrupted stream",
+      "chunks_before_close": 3,
+      "connection_closed_by_client": true,
+      "finding": "client-side truncation; server billed unknown \u2014 usage not observable for the killed stream (record as REPORTED-ABSENT)"
+    },
+    {
+      "name": "web search plugin",
+      "verdict": "REJECT",
+      "status_note": "transport/http status 403 (fail-closed)",
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004716Z_web-search-plugin.json"
+    },
+    {
+      "name": "models-array fallback (bogus first)",
+      "verdict": "REJECT",
+      "identity": null,
+      "rejection": {
+        "reason": "transport/http status 400 (fail-closed)",
+        "response_snippet": "{\"error\": {\"message\": \"bogus-model-does-not-exist:free is not a valid model ID\", \"code\": 400}, \"user_id\": \"user_3E6Dbyh7DQVJ265vIATimYb3DXi\"}"
+      },
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004719Z_fallback-bogus-first.json"
+    },
+    {
+      "name": "openrouter/free auto-router",
+      "verdict": "EVIDENCE_CAPTURED",
+      "model_claimed_response": "cohere/north-mini-code:free",
+      "model_claimed_generation": "cohere/north-mini-code-20260617:free",
+      "provider_name": "Cohere",
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004738Z_autorouter-identity.json"
+    },
+    {
+      "name": "bogus model request",
+      "verdict": "REJECT",
+      "rejection_reason": "transport/http status 400 (fail-closed)",
+      "rejection_snippet": "{\"error\": {\"message\": \"totally-bogus-model-xyz-123 is not a valid model ID\", \"code\": 400}, \"user_id\": \"user_3E6Dbyh7DQVJ265vIATimYb3DXi\"}",
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004741Z_bogus-model.json"
+    },
+    {
+      "name": "provider order [Nvidia], no fallback",
+      "verdict": "EVIDENCE_CAPTURED",
+      "provider_name_served": "Nvidia",
+      "receipt": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T004800Z_provider-order-nvidia.json"
+    }
+  ]
+}

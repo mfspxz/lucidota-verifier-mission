@@ -1,0 +1,105 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "new key on-curve, fresh",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "KEY_VALID",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "usb-key device binding recorded",
+      "laws": [
+        2,
+        3
+      ],
+      "node": "relate",
+      "stage": "DEVICE_BINDING",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuance spoken by CURRENT key",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "ISSUANCE_PROOF",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "key issued",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "binding_type": "usb-key",
+      "device_id": "usb-key-7",
+      "did": "did:key:z85Vhg5CpgzbCHM4sREtPWgVnDZ89ABoB9EaseKjHCNYab9TcoCqmfmLSicPb8xR86zrsmz"
+    }
+  },
+  "established": {
+    "binding_type": "usb-key",
+    "establishes": [
+      "KEY_BOUND_TO_DEVICE"
+    ],
+    "kid": "k-8871b97b54b3d3b4"
+  },
+  "identity_did": "did:key:z85Vhg5CpgzbCHM4sREtPWgVnDZ89ABoB9EaseKjHCNYab9TcoCqmfmLSicPb8xR86zrsmz",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "ESTABLISHED: device-bound secondary key issued"
+  },
+  "receipt_id": "id-94f3436de132",
+  "receipt_sig": "2f4ae029bf5f0c726926aa680710732834b8fbe3c0777e925d49aa10ff995492",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "KEY_ISSUE",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

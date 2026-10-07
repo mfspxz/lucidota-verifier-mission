@@ -1,0 +1,90 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "token parses",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer identity known",
+      "laws": [
+        1
+      ],
+      "node": "relate",
+      "stage": "ISSUER",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "valid under pinned k-9d72c621a49657c8",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "SIGNATURE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key COMPROMISED: compromised/revoked/rotated keys confer nothing",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "relate",
+      "stage": "KEY_STATUS",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "action": "read",
+      "expected_subject": "did:key:z85VhpU7Ysgnytw5V4h43FoPzAhNPuPwrj6QFWYd8HaVjCmiqsLemJRnxSwfW4cJfy8EbFu",
+      "resource": "/data/f"
+    }
+  },
+  "established": {},
+  "identity_did": "",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: KEY_STATUS failed",
+    "observe": "delegation token observed",
+    "record": "signature recorded valid"
+  },
+  "receipt_id": "id-395cb3b786a8",
+  "receipt_sig": "e59ebe7ecffdf8dd4ac2c46e59328768a10119ef1cf96703caa8628e72072260",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "UNSUPPORTED",
+  "transition": "DELEGATION_VERIFY",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

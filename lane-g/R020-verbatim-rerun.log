@@ -1,0 +1,5 @@
+ATTACK resolve result: REJECT
+ATTACK reason: {'receipt': {'tool': 'experiment.resolve', 'exp_id': 'R020-RERUN', 'result': 'REJECT', 'timestamp': '2026-10-07T00:44:16Z', 'checks': [{'check': 'claim kind declared', 'holds': True, 'note': 'claim_ki
+CONTROL resolve result: ACCEPT
+CONTROL artifact class: AUTHORITY_ENVELOPE
+REGRESSION KILLED: R020 attack REJECTED, warranted control ACCEPTED

@@ -1,0 +1,16 @@
+total 4
+drwxr-xr-x 15 root   root     300 Oct  7 00:43 .
+drwxr-xr-x 13 root   root     320 Oct  6 23:53 ..
+drwxr-xr-x  2 nobody nogroup   60 Oct  6 23:53 auth
+drwxr-xr-x  2 nobody nogroup   60 Oct  6 23:54 cell-anchors
+drwxr-xr-x  2 nobody nogroup   80 Oct  6 23:54 egress-tls
+drwxr-xr-x  2 nobody nogroup  100 Oct  6 23:53 noded
+drwxr-xr-x  2 nobody nogroup 1960 Oct  6 23:53 privsep
+drwxrwx---  1 root   nogroup  380 Oct  7 00:46 resume
+dr-x--x---  3 nobody root     200 Oct  6 23:53 runtime-cell
+drwxrwx---  2 root   root     120 Oct  6 23:53 sandbox
+drwxr-xr-x  2 root   root      60 Oct  6 23:53 sandbox-api
+drwxr-xr-x  3 nobody nogroup  100 Oct  6 23:53 telemetry
+drwxrwx---  2 root   root     100 Oct  7 00:43 vault
+drwxrwx---  2 root   root      60 Oct  7 00:43 vault-encrypt
+drwxrwx---  2 root   root      60 Oct  7 00:43 vault-hmac

@@ -1,0 +1,47 @@
+{
+ "attack_id": "W-01",
+ "attack_name": "forged witness attestation (tampered wit_sig)",
+ "battery_verdict": "PASS",
+ "expected": "REJECT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-1 -> this execution"
+   },
+   {
+    "check": "witness registered",
+    "holds": true,
+    "note": "wit-1 pinned"
+   },
+   {
+    "check": "W-FORGE",
+    "holds": false,
+    "note": "W-FORGE/INV1: witness signature INVALID against the pinned witness trust root \u2014 forged attestation. Names don't create provenance."
+   }
+  ],
+  "evidence_kind": "ASSERTION",
+  "exp_id": "exp-1",
+  "result": "REJECT",
+  "timestamp": "2026-10-07T16:10:31Z",
+  "tool": "witness.verify",
+  "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
+  "witnessed": false
+ }
+}

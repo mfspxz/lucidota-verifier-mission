@@ -1,0 +1,5 @@
+NOT-WRITABLE: /opt/hatch/bin
+WRITABLE: /
+WRITABLE: /home/hatch
+WRITABLE: /home/hatch/workspace
+WRITABLE: /etc

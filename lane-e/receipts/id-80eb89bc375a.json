@@ -1,0 +1,82 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "issuer status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "ISSUER_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key k-af68c5e51d63c1cb: status REVOKED \u2014 compromised/revoked/rotated keys cannot delegate (chain invalidation)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "KEY_USABLE",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "caveats": {
+        "actions": [
+          "read",
+          "write"
+        ],
+        "not_after": 1760003600,
+        "not_before": 1759999990,
+        "resources": [
+          "/data/"
+        ]
+      },
+      "issuer_did": "did:key:z85VhecvxLw2r4ycZiP8PmMtC28e3yz3cxKCkaBpSYmZTzvAym3xsxnejPtvi9AxXs1Rxvz",
+      "issuer_kid": "k-af68c5e51d63c1cb",
+      "parent_id": null,
+      "subject_did": "did:key:z85VhecvxLw2r4ycZiP8PmMtC28e3yz3cxKCkaBpSYmZTzvAym3xsxnejPtvi9AxXs1Rxvz"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhecvxLw2r4ycZiP8PmMtC28e3yz3cxKCkaBpSYmZTzvAym3xsxnejPtvi9AxXs1Rxvz",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: KEY_USABLE failed"
+  },
+  "receipt_id": "id-80eb89bc375a",
+  "receipt_sig": "788f0105f027436d94a0ff36bbdcf27fc92c99a1374fab208f403e45863558ad",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "DELEGATION_ISSUE",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

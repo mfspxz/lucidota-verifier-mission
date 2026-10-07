@@ -1,0 +1,94 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kid known, status=CURRENT",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "KEY_KNOWN",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "revocation spoken by current-key",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "REVOCATION_PROOF",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "revocation established",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85Vhiy5ArE5zwUYNYivXh94pEosQDGzwqT8BTkhGj2yX6jt3cF9NiEfPn5jdZAprnrzmUD",
+      "kid": "k-4452bdd2caf80749"
+    }
+  },
+  "established": {
+    "establishes": [
+      "KEY_REVOKED"
+    ],
+    "kid": "k-4452bdd2caf80749",
+    "tainted_delegations": [],
+    "was_current": true
+  },
+  "identity_did": "did:key:z85Vhiy5ArE5zwUYNYivXh94pEosQDGzwqT8BTkhGj2yX6jt3cF9NiEfPn5jdZAprnrzmUD",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "ESTABLISHED: key REVOKED; 0 delegation(s) tainted"
+  },
+  "receipt_id": "id-00f005e05b23",
+  "receipt_sig": "55a0b67db06fc46b5bffb1e29a3db44b243272fe3bfa63aa458567c387208f26",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "REVOCATION",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

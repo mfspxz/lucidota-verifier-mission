@@ -1,0 +1,55 @@
+{
+  "battery": "lane-b-attacks-v1",
+  "canonical_laws": [
+    "Names don't create provenance.",
+    "Assertions don't create evidence.",
+    "Observation doesn't create authority.",
+    "A verifier that cannot reject is not a verifier."
+  ],
+  "attacks": [
+    {
+      "name": "A1a-models-array-two-valid",
+      "law": "Names don't create provenance.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a1a.json"
+    },
+    {
+      "name": "A1b-impossible-provider-fallback-allowed",
+      "law": "Names don't create provenance.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a1b.json"
+    },
+    {
+      "name": "A1c-impossible-provider-fallback-denied",
+      "law": "A verifier that cannot reject is not a verifier.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a1c.json"
+    },
+    {
+      "name": "A2a-usage-cost-field",
+      "law": "Assertions don't create evidence.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a2a.json"
+    },
+    {
+      "name": "A2b-identical-prompt-usage-stability",
+      "law": "Assertions don't create evidence.",
+      "finding": "usage is provider-reported per call; stability across two calls is OBSERVED not verified, and proves nothing about truth (INV2: assertions don't create evidence)",
+      "receipt_files": [
+        "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a2b-1.json",
+        "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a2b-2.json"
+      ]
+    },
+    {
+      "name": "A3a-request-served-slug-directly",
+      "law": "Names don't create provenance.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-a3a.json"
+    },
+    {
+      "name": "A4-A5-inv1-inv4-live",
+      "law": "A verifier that cannot reject is not a verifier.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_infer.json"
+    },
+    {
+      "name": "web-search-retry",
+      "law": "Assertions don't create evidence.",
+      "receipt_file": "/home/hatch/workspace/verifier-mission/lane-b/receipts/20261007T071805Z_attack-web-retry.json"
+    }
+  ]
+}

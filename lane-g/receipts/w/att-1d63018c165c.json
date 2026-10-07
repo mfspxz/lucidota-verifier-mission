@@ -1,0 +1,75 @@
+{
+ "attack_id": "W-10",
+ "attack_name": "no nonce-burn on failed call (anti-griefing)",
+ "battery_verdict": "PASS",
+ "expected": "ACCEPT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-1 -> this execution"
+   },
+   {
+    "check": "witness registered",
+    "holds": true,
+    "note": "wit-1 pinned"
+   },
+   {
+    "check": "witness signature valid",
+    "holds": true,
+    "note": "wit-1 HMAC verified"
+   },
+   {
+    "check": "witness independent of executor",
+    "holds": true,
+    "note": "wit-1 != runner runner-1"
+   },
+   {
+    "check": "witness fresh",
+    "holds": true,
+    "note": "not_after in future, issued within window"
+   },
+   {
+    "check": "witness nonce fresh",
+    "holds": true,
+    "note": "nonce not previously consumed"
+   },
+   {
+    "check": "witness not equivocating",
+    "holds": true,
+    "note": "no conflicting attestation"
+   },
+   {
+    "check": "witness gate complete",
+    "holds": true,
+    "note": "runner-verified AND independently witnessed"
+   }
+  ],
+  "evidence_kind": "WITNESSED_EXECUTION",
+  "exp_id": "exp-1",
+  "result": "ACCEPT",
+  "runner_id": "runner-1",
+  "timestamp": "2026-10-07T16:10:32Z",
+  "tool": "witness.verify",
+  "witnessed": true,
+  "witnesses": [
+   "wit-1"
+  ]
+ }
+}

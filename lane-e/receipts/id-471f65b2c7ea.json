@@ -1,0 +1,101 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "identity known, status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kid known, status=CURRENT",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "KEY_KNOWN",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "report spoken by identity-key:k-62a4ee09f2636e75",
+      "laws": [
+        1,
+        2
+      ],
+      "node": "relate",
+      "stage": "COMPROMISE_REPORT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "compromise established",
+      "laws": [
+        4
+      ],
+      "node": "decide",
+      "stage": "ESTABLISH",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85VhgKcngbELFK2aF3sHuKMFiMpKESv9fHS2y7vDNnYybmyTv4SkQqc9kmXdS5NnT8EdoQ",
+      "kid": "k-62a4ee09f2636e75"
+    }
+  },
+  "established": {
+    "establishes": [
+      "KEY_COMPROMISED",
+      "DELEGATION_CHAIN_TAINTED"
+    ],
+    "kid": "k-62a4ee09f2636e75",
+    "note": "compromise is one-way: this key can never return to CURRENT; recovery issues a NEW key",
+    "tainted_delegations": [
+      "del-506888266e0e",
+      "del-4e5f7fbe4bb4"
+    ]
+  },
+  "identity_did": "did:key:z85VhgKcngbELFK2aF3sHuKMFiMpKESv9fHS2y7vDNnYybmyTv4SkQqc9kmXdS5NnT8EdoQ",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "calculate": "2 delegation(s) transitively tainted",
+    "decide": "ESTABLISHED: key COMPROMISED; chain tainted",
+    "observe": "compromise report observed",
+    "relate": "report bound to identity-key:k-62a4ee09f2636e75"
+  },
+  "receipt_id": "id-471f65b2c7ea",
+  "receipt_sig": "78e6862b8273d973586be3d030f811910da50f1744f3bf56226e83358bbfc47c",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "transition": "COMPROMISE",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

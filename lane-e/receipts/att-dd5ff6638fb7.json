@@ -1,0 +1,173 @@
+{
+  "adapter": "nvidia-nras",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "no action requested",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "3-part token, header/payload valid JSON",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "alg=ES384 pinned",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "ALG",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "kid=k1 pinned",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "KID",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "ES384 valid under pinned kid=k1",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "SIGNATURE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "iss=https://accounts.info-harvest.example (pinned)",
+      "laws": [
+        1
+      ],
+      "node": "relate",
+      "stage": "ISSUER",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "eat_nonce binds evidence to our challenge",
+      "laws": [
+        2
+      ],
+      "node": "relate",
+      "stage": "NONCE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "exp=1800000600.0 > now",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "EXP",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "iat=1799999990.0",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "IAT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "required present: ['sub', 'eat_nonce', 'exp']",
+      "laws": [
+        2
+      ],
+      "node": "relate",
+      "stage": "REQUIRED_CLAIM",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no action requested",
+      "laws": [
+        3
+      ],
+      "node": "decide",
+      "stage": "POLICY",
+      "verdict": "PASS"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment or policy. (L3: observation doesn't create authority.)",
+    "value": {}
+  },
+  "established": {
+    "establishes": [
+      "SIGNATURE_VALID",
+      "ISSUER_PINNED",
+      "NONCE_BOUND",
+      "FRESH",
+      "CLAIMS_PRESENT"
+    ],
+    "fresh": true,
+    "issuer": "https://accounts.info-harvest.example",
+    "measurements": {
+      "eat_nonce": "chall-001",
+      "exp": 1800000600.0,
+      "sub": "user@gmail.com"
+    },
+    "nonce_bound": true,
+    "relationship": "issuer attests gpu-measurements about subject 'user@gmail.com' (predicate: x-nvidia-overall-att-result, submods)",
+    "signature": "VALID",
+    "statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicate": {
+        "eat_nonce": "chall-001",
+        "exp": 1800000600.0,
+        "sub": "user@gmail.com"
+      },
+      "predicateType": "https://nvidia.com/nras/eat/v1",
+      "subject": [
+        {
+          "digest": {},
+          "name": "user@gmail.com"
+        }
+      ]
+    },
+    "subject": "user@gmail.com"
+  },
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "calculate": "evidence supports the proposition",
+    "decide": "NOT_EVALUATED: no action requested",
+    "observe": "token parsed: header/payload/signature separated",
+    "record": "ES384 signature recorded valid under pinned kid=k1",
+    "relate": "evidence related to trust config: issuer pinned, nonce bound, fresh, required claims present; ESTABLISHED statement derived"
+  },
+  "receipt_id": "att-dd5ff6638fb7",
+  "receipt_sig": "69bb2d0ad4c77fcad025456b7a3ac6d5aa44641d2e4c456e279a907f46e56db3",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "SUPPORTED",
+  "trust_domain": "oidc-idp",
+  "ts": 1800000000.0
+}
