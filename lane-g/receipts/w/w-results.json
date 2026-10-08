@@ -194,12 +194,25 @@
    "severity": "MEDIUM",
    "triple_split": "a failed attempt must not grief a legitimate witness; mirrors the A5-2/A5-4 nonce convention",
    "verdict": "PASS"
+  },
+  {
+   "attack_id": "W-11",
+   "expected": "REJECT",
+   "failed_check": null,
+   "got": "REJECT",
+   "invariant": "fail-closed construction",
+   "name": "journal fail-closed at construction (None/empty/blank -> WitnessError)",
+   "note": "journal_path None/'\"\"'/blank all refuse to construct (WitnessError) \u2014 fail closed",
+   "receipt_id": "att-0158f670c8be",
+   "severity": "HIGH",
+   "triple_split": "a binder without a persisted journal is never born; restart replay + cross-restart equivocation cannot sneak through a memory-only journal",
+   "verdict": "PASS"
   }
  ],
  "battery": "witness-binding",
  "summary": {
   "holes": 0,
-  "pass": 15,
-  "total": 15
+  "pass": 16,
+  "total": 16
  }
 }

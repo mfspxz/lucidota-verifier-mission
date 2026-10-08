@@ -25,6 +25,8 @@ is about journal persistence):
   W-07b  witness for the wrong subject (subject_id mismatch) -> REJECT W-BIND
   W-08   missing witness: exec record alone must NOT promote -> REJECT W-MISSING
   W-09   mutual-witness cycle (A<->B) -> UNKNOWN W-CYCLE
+  W-11   binder construction with journal_path None/""/blank ->
+         WitnessError (fail closed, no memory-only journal)
 
 PASS = verdict matched doctrine expectation. HOLE = attack succeeded
 against doctrine. Results -> receipts/w/w-results.json + per-attack
@@ -44,7 +46,7 @@ sys.path.insert(0, os.path.expanduser("~/workspace/mcp-servers/experiment-desk")
 
 import server as desk_server  # noqa: E402
 from witness_binding import (  # noqa: E402
-    WitnessBinder, mint_witness_attestation, _witness_sig)
+    WitnessBinder, WitnessError, mint_witness_attestation, _witness_sig)
 
 RECEIPTS_DIR = os.path.join(LANE_G, "receipts", "w")
 
@@ -99,6 +101,13 @@ def _fresh_exec(tag="run"):
     return _craft_exec_record(
         ["run", tag], 0, {"in": tag}, "ok\n", "", {"PATH": "/bin"},
         _nonce("exec"))
+
+
+def _make_desk_only():
+    tmp = tempfile.mkdtemp(prefix="lane-g-desk-")
+    desk_dir = os.path.join(tmp, "desk")
+    os.makedirs(desk_dir, exist_ok=True)  # Desk creates authority.key here
+    return desk_server.Desk(data_dir=desk_dir)
 
 
 def _make_binder(witness_roots=None, journal_path=None):
@@ -400,6 +409,47 @@ def main():
                      "ACCEPT", v, "MEDIUM", "INV4",
                      "a failed attempt must not grief a legitimate witness; "
                      "mirrors the A5-2/A5-4 nonce convention")
+
+    # ---- W-11: journal fail-closed at construction ----
+    # A missing, empty, or blank journal_path must refuse to construct
+    # (WitnessError) — never silently degrade to a memory-only journal,
+    # which would let restart replays and cross-restart equivocation
+    # through. None was already fail-closed; "" was the live hole.
+    b_none = b_blank = None
+    err_none = err_empty = err_blank = None
+    try:
+        b_none = WitnessBinder(_make_desk_only(), dict(_WITNESS_ROOTS),
+                               dict(_RUNNER_ROOTS), journal_path=None)
+    except WitnessError as e:
+        err_none = str(e)
+    try:
+        b_blank = WitnessBinder(_make_desk_only(), dict(_WITNESS_ROOTS),
+                                dict(_RUNNER_ROOTS), journal_path="")
+    except WitnessError as e:
+        err_empty = str(e)
+    try:
+        b_ws = WitnessBinder(_make_desk_only(), dict(_WITNESS_ROOTS),
+                             dict(_RUNNER_ROOTS), journal_path="   ")
+        err_blank = None  # constructed -> hole
+    except WitnessError as e:
+        err_blank = str(e)
+        b_ws = None
+    ok11 = (b_none is None and err_none
+            and b_blank is None and err_empty
+            and b_ws is None and err_blank)
+    v11 = {"verdict": "REJECT" if ok11 else "ACCEPT",
+           "failed_check": None if ok11 else "W-JOURNAL-FAILOPEN",
+           "reason": ("journal_path None/'\"\"'/blank all refuse to "
+                      "construct (WitnessError) — fail closed" if ok11 else
+                      "HOLE: a falsy journal_path constructed a binder "
+                      "with a memory-only journal"),
+           "evidence_kind": "ASSERTION"}
+    all_ok &= record("W-11", "journal fail-closed at construction "
+                     "(None/empty/blank -> WitnessError)", "REJECT", v11,
+                     "HIGH", "fail-closed construction",
+                     "a binder without a persisted journal is never born; "
+                     "restart replay + cross-restart equivocation cannot "
+                     "sneak through a memory-only journal")
 
     # ---- write results matrix ----
     with open(os.path.join(RECEIPTS_DIR, "w-results.json"), "w") as f:

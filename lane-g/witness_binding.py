@@ -157,16 +157,19 @@ class WitnessBinder:
         journal_path: file for the witness replay/equivocation journal
           (persisted; survives restarts — a memory-only journal would
           let replays through after restart). REQUIRED: passing None
-          raises WitnessError (fail closed). A memory-only journal is
-          never silently accepted — R2 red team proved the default
-          construction let restart replays and cross-restart
-          equivocation through (E1a/E1b).
+          (or any empty/blank path) raises WitnessError (fail closed).
+          A missing or memory-only journal is never silently accepted —
+          R2 red team proved the default construction let restart
+          replays and cross-restart equivocation through (E1a/E1b).
         """
-        if journal_path is None:
+        if (journal_path is None
+                or not str(journal_path).strip()):
             raise WitnessError(
-                "journal_path is required — a memory-only witness journal "
-                "does not fail closed (restart replay + cross-restart "
-                "equivocation would ACCEPT). Refusing to construct.")
+                "journal_path is required and must be a non-empty path — "
+                "a missing, empty, or blank journal path would silently "
+                "degrade to a memory-only witness journal, which does not "
+                "fail closed (restart replay + cross-restart equivocation "
+                "would ACCEPT). Refusing to construct.")
         self.desk = desk
         self.witness_roots = dict(witness_roots)
         self.runner_roots = dict(runner_roots)
