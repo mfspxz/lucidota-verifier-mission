@@ -32,8 +32,11 @@ hand to subprocesses:
   environment **allowlist** (no ambient authority inheritance: secrets
   and caller env never enter the child), no shell interpretation,
   cwd confined to `~/workspace`, detached process session, timeout
-  and output caps. If the privilege drop cannot be performed, execution
-  is REFUSED (fail closed) — never run with ambient authority.
+  and output caps. If the privilege drop cannot be performed because the
+  dedicated user does not exist, execution is REFUSED (fail closed); if the
+  user exists but the platform denies it workspace access, the run proceeds
+  as the executor uid with a truthful DEGRADED privilege statement in every
+  receipt (never silent) — never run with ambient authority.
 - The desk/governor/receipt servers never execute subprocesses at all;
   their isolation story is "no exec surface", stated plainly.
 
