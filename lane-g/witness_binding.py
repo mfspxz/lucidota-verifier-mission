@@ -146,7 +146,7 @@ class WitnessBinder:
     """Independent-witness binding over desk-verified execution records."""
 
     def __init__(self, desk, witness_roots, runner_roots,
-                 journal_path=None):
+                 journal_path=None, min_witnesses=1):
         """
         desk: a Desk instance (for the A5-4 _verify_exec_record baseline).
         witness_roots: {witness_id: key_bytes} — DESK_WITNESSES,
@@ -161,6 +161,20 @@ class WitnessBinder:
           A missing or memory-only journal is never silently accepted —
           R2 red team proved the default construction let restart
           replays and cross-restart equivocation through (E1a/E1b).
+        min_witnesses: quorum — how many DISTINCT independent witnesses
+          must attest before promotion (default 1, preserving legacy
+          behavior). Pinned-witness-key compromise is
+          signature-undetectable, and neither freshness windows, nonce
+          single-use, nor the equivocation log binds the KEY HOLDER
+          (KB-01/KB-02/KB-06): they bind attestations, not keys. Quorum
+          is the only in-module tightening that raises the bar — a
+          single compromised witness key is insufficient when
+          min_witnesses > 1. Distinctness is by witness_id; each
+          attestation still passes the full per-attestation gate chain
+          (including W-SELF independence). A quorum failure burns no
+          nonces (anti-griefing, W-10 parity). k compromised keys still
+          defeat a k-quorum: see witness-key-compromise.md for the
+          residual and why out-of-band rotation is the real remediation.
         """
         if (journal_path is None
                 or not str(journal_path).strip()):
@@ -174,6 +188,11 @@ class WitnessBinder:
         self.witness_roots = dict(witness_roots)
         self.runner_roots = dict(runner_roots)
         self.journal_path = journal_path
+        if (not isinstance(min_witnesses, int) or min_witnesses < 1):
+            raise WitnessError("min_witnesses must be a positive integer — "
+                               "a zero/negative quorum would silently "
+                               "degrade witness binding")
+        self.min_witnesses = min_witnesses
         self._witness_nonces = set()
         self._equivocation_log = {}   # (witness_id, exp_id, subject_id) -> exec_sha
         self._att_registry = {}       # witness_sha -> {"doc", "bytes"}
@@ -495,6 +514,35 @@ class WitnessBinder:
                     "equivocating witness attests nothing.", checks)
             checks.append(desk_server.check("witness not equivocating", True,
                                             "no conflicting attestation"))
+
+        # Quorum (W-QUORUM): k distinct independent witnesses required.
+        # Pinned-key compromise is signature-undetectable, and the
+        # per-attestation gates (freshness, nonce, equivocation) bind
+        # attestations, not the key holder (KB-01/KB-02/KB-06). Quorum is
+        # evaluated AFTER every attestation passed the full gate chain —
+        # each witness here is registered, signature-valid, independent
+        # of the executor, fresh, un-replayed, and non-equivocating.
+        # Distinctness is by witness_id (ids are policy-provisioned, not
+        # caller-declared; W-SELF already compared key bytes against the
+        # runner's). A quorum failure consumes no nonces and writes no
+        # equivocation entries — a failed attempt must not grief
+        # legitimate witnesses (W-10 parity).
+        distinct = {doc["witness_id"] for _s, doc in parsed}
+        if len(distinct) < self.min_witnesses:
+            checks.append(desk_server.check(
+                "witness quorum met", False,
+                f"{len(distinct)} distinct witness(es), policy requires "
+                f"{self.min_witnesses}"))
+            return self._reject(
+                exp_id, "W-QUORUM",
+                "W-QUORUM: only "
+                f"{len(distinct)} distinct independent witness(es) "
+                f"attested; policy requires {self.min_witnesses} — a "
+                "single witness key is not sufficient.", checks)
+        checks.append(desk_server.check("witness quorum met", True,
+                                        f"{len(distinct)} distinct "
+                                        f"witness(es), requires "
+                                        f"{self.min_witnesses}"))
 
         # All gates passed: consume nonces, record the log, persist.
         self._witness_nonces.update(seen_this_call)

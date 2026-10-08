@@ -36,7 +36,8 @@ without an INDEPENDENT witness.
 **Gate order (fail closed, exactly one named check per REJECT):**
 W-BASELINE (A5-4) → W-MISSING → parse/register → W-CYCLE (UNKNOWN) →
 W-ROOT → W-BIND → W-UNKNOWN (UNKNOWN) → W-FORGE → W-SELF → W-STALE →
-W-REPLAY → W-EQUIVOCATE → ACCEPT (`WITNESSED_EXECUTION`).
+W-REPLAY → W-EQUIVOCATE → W-QUORUM (quorum of distinct independent
+witnesses, wave-18) → ACCEPT (`WITNESSED_EXECUTION`).
 
 **Notable kills:**
 - W-02: with no pinned key the verifier can neither accept nor reject the

@@ -1,0 +1,57 @@
+{
+ "attack_id": "KB-04",
+ "attack_name": "compromised key: stale-dated attestation",
+ "battery_verdict": "PASS",
+ "expected": "REJECT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-1 -> this execution"
+   },
+   {
+    "check": "witness registered",
+    "holds": true,
+    "note": "wit-1 pinned"
+   },
+   {
+    "check": "witness signature valid",
+    "holds": true,
+    "note": "wit-1 HMAC verified"
+   },
+   {
+    "check": "witness independent of executor",
+    "holds": true,
+    "note": "wit-1 != runner runner-1"
+   },
+   {
+    "check": "W-STALE",
+    "holds": false,
+    "note": "W-STALE: witness attestation not fresh (issued_at outside the freshness window) \u2014 a stale witness cannot attest a fresh execution."
+   }
+  ],
+  "evidence_kind": "ASSERTION",
+  "exp_id": "exp-kb4",
+  "result": "REJECT",
+  "timestamp": "2026-10-08T22:56:19Z",
+  "tool": "witness.verify",
+  "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
+  "witnessed": false
+ }
+}

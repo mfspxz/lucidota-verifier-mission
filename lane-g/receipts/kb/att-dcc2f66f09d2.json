@@ -1,0 +1,112 @@
+{
+ "attack_id": "KB-07",
+ "attack_name": "min_witnesses=2: one key, two same-witness attestations",
+ "battery_verdict": "PASS",
+ "expected": "REJECT",
+ "receipt": {
+  "checks": [
+   {
+    "check": "exec_record runner-verified (A5-4 baseline)",
+    "holds": true,
+    "note": "runner signature valid"
+   },
+   {
+    "check": "attestation DAG acyclic",
+    "holds": true,
+    "note": "no cycle from submitted witnesses"
+   },
+   {
+    "check": "witness evidence trust-root-terminated",
+    "holds": true,
+    "note": "depth-0 at provisioned witness root by construction"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-1 -> this execution"
+   },
+   {
+    "check": "witness registered",
+    "holds": true,
+    "note": "wit-1 pinned"
+   },
+   {
+    "check": "witness signature valid",
+    "holds": true,
+    "note": "wit-1 HMAC verified"
+   },
+   {
+    "check": "witness independent of executor",
+    "holds": true,
+    "note": "wit-1 != runner runner-1"
+   },
+   {
+    "check": "witness fresh",
+    "holds": true,
+    "note": "not_after in future, issued within window"
+   },
+   {
+    "check": "witness nonce fresh",
+    "holds": true,
+    "note": "nonce not previously consumed"
+   },
+   {
+    "check": "witness not equivocating",
+    "holds": true,
+    "note": "no conflicting attestation"
+   },
+   {
+    "check": "witness subject binding",
+    "holds": true,
+    "note": "wit-1 -> this execution"
+   },
+   {
+    "check": "witness registered",
+    "holds": true,
+    "note": "wit-1 pinned"
+   },
+   {
+    "check": "witness signature valid",
+    "holds": true,
+    "note": "wit-1 HMAC verified"
+   },
+   {
+    "check": "witness independent of executor",
+    "holds": true,
+    "note": "wit-1 != runner runner-1"
+   },
+   {
+    "check": "witness fresh",
+    "holds": true,
+    "note": "not_after in future, issued within window"
+   },
+   {
+    "check": "witness nonce fresh",
+    "holds": true,
+    "note": "nonce not previously consumed"
+   },
+   {
+    "check": "witness not equivocating",
+    "holds": true,
+    "note": "no conflicting attestation"
+   },
+   {
+    "check": "witness quorum met",
+    "holds": false,
+    "note": "1 distinct witness(es), policy requires 2"
+   },
+   {
+    "check": "W-QUORUM",
+    "holds": false,
+    "note": "W-QUORUM: only 1 distinct independent witness(es) attested; policy requires 2 \u2014 a single witness key is not sufficient."
+   }
+  ],
+  "evidence_kind": "ASSERTION",
+  "exp_id": "exp-kb7",
+  "result": "REJECT",
+  "timestamp": "2026-10-08T22:56:19Z",
+  "tool": "witness.verify",
+  "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
+  "witnessed": false
+ }
+}

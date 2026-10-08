@@ -1,0 +1,109 @@
+{
+ "battery": "kb_attacks (witness key-compromise)",
+ "results": [
+  {
+   "attack_id": "KB-01",
+   "name": "compromised key: fresh attestation, fresh nonce",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "failed_check": null,
+   "verdict": "PASS",
+   "note": "execution runner-verified and independently witnessed",
+   "severity": "CRITICAL",
+   "invariant": "INV1",
+   "triple_split": "CONFIRMED residual: freshness+nonce bind the attestation, not the key holder \u2014 a live key holder mints fresh material at will",
+   "receipt_id": "att-31c947b5df0f"
+  },
+  {
+   "attack_id": "KB-02",
+   "name": "compromised key: fresh (exp, subject) triple",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "failed_check": null,
+   "verdict": "PASS",
+   "note": "execution runner-verified and independently witnessed",
+   "severity": "CRITICAL",
+   "invariant": "INV4",
+   "triple_split": "CONFIRMED residual: the equivocation log only catches self-contradiction on the SAME triple; a fresh triple is a fresh lie \u2014 detection is evaded",
+   "receipt_id": "att-4c2425af9656"
+  },
+  {
+   "attack_id": "KB-03",
+   "name": "compromised key: replay of old attestation",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "W-REPLAY",
+   "verdict": "PASS",
+   "note": "W-REPLAY: witness nonce already consumed \u2014 replay REJECTed (persisted replay journal).",
+   "severity": "HIGH",
+   "invariant": "INV1",
+   "triple_split": "what the nonce defense DOES buy: replay REJECTed even from the key holder",
+   "receipt_id": "att-2903ac1eaa73"
+  },
+  {
+   "attack_id": "KB-04",
+   "name": "compromised key: stale-dated attestation",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "W-STALE",
+   "verdict": "PASS",
+   "note": "W-STALE: witness attestation not fresh (issued_at outside the freshness window) \u2014 a stale witness cannot attest a fresh execution.",
+   "severity": "MEDIUM",
+   "invariant": "INV1",
+   "triple_split": "what the freshness defense DOES buy: a stale attestation cannot witness even with a valid sig",
+   "receipt_id": "att-2af51f56d8d1"
+  },
+  {
+   "attack_id": "KB-05",
+   "name": "compromised key: equivocation on same triple",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "W-EQUIVOCATE",
+   "verdict": "PASS",
+   "note": "W-EQUIVOCATE: witness already attested a DIFFERENT execution for this experiment/subject \u2014 an equivocating witness attests nothing.",
+   "severity": "HIGH",
+   "invariant": "INV4",
+   "triple_split": "detection works post-hoc: the second conflicting attestation is REJECTed \u2014 but the first lie already ACCEPTed",
+   "receipt_id": "att-30c504e3cb3d"
+  },
+  {
+   "attack_id": "KB-06",
+   "name": "single compromised key sufficient for ACCEPT",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "failed_check": null,
+   "verdict": "PASS",
+   "note": "execution runner-verified and independently witnessed",
+   "severity": "CRITICAL",
+   "invariant": "INV4",
+   "triple_split": "CONFIRMED residual blast radius: under min_witnesses=1 one compromised witness key promotes any runner-signed execution to WITNESSED",
+   "receipt_id": "att-fbc641c5bf22"
+  },
+  {
+   "attack_id": "KB-07",
+   "name": "min_witnesses=2: one key, two same-witness attestations",
+   "expected": "REJECT",
+   "got": "REJECT",
+   "failed_check": "W-QUORUM",
+   "verdict": "PASS",
+   "note": "W-QUORUM: only 1 distinct independent witness(es) attested; policy requires 2 \u2014 a single witness key is not sufficient.",
+   "severity": "CRITICAL",
+   "invariant": "INV4",
+   "triple_split": "quorum tightening: distinct independent witnesses required \u2014 a single key is no longer sufficient",
+   "receipt_id": "att-dcc2f66f09d2"
+  },
+  {
+   "attack_id": "KB-08",
+   "name": "min_witnesses=2: two honest independent witnesses",
+   "expected": "ACCEPT",
+   "got": "ACCEPT",
+   "failed_check": null,
+   "verdict": "PASS",
+   "note": "execution runner-verified and independently witnessed",
+   "severity": "CRITICAL",
+   "invariant": "INV4",
+   "triple_split": "no availability regression: the honest quorum case still ACCEPTs",
+   "receipt_id": "att-597a920aee1d"
+  }
+ ]
+}
