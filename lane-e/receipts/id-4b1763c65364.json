@@ -1,0 +1,120 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "VALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "token parses",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer identity known",
+      "laws": [
+        1
+      ],
+      "node": "relate",
+      "stage": "ISSUER",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "valid under pinned k-a1e57c6b8f2853ed",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "SIGNATURE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key usable (CURRENT)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "relate",
+      "stage": "KEY_STATUS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no tainted ancestor in attenuation chain",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "relate",
+      "stage": "CHAIN_TAINT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "subject binds to presented identity",
+      "laws": [
+        1
+      ],
+      "node": "calculate",
+      "stage": "SUBJECT_BIND",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "action 'write' not in caveats ['read']",
+      "laws": [
+        2,
+        4
+      ],
+      "node": "calculate",
+      "stage": "SCOPE",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "action": "write",
+      "expected_subject": "did:key:z85Vhf9Q7TuHpJ6D3ZEZvdPNb9XLKwSJgdDUhioynR95SKjBh6LKaQUEsG3ZVar8u7cKVC2",
+      "resource": "/data/f"
+    }
+  },
+  "established": {},
+  "identity_did": "",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: SCOPE failed",
+    "observe": "delegation token observed",
+    "record": "signature recorded valid",
+    "relate": "chain bound: no taint"
+  },
+  "receipt_id": "id-4b1763c65364",
+  "receipt_sig": "726ef3c9050cddec5b02734ec1630cb4e6f41973c0e3a8040655f613cbc04733",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "VALID_SIGNATURE",
+  "supported_verdict": "UNSUPPORTED",
+  "transition": "DELEGATION_VERIFY",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

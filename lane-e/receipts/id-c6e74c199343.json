@@ -1,0 +1,110 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "CLAIMED_ONLY",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "did parses; kind=did:key",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "gate passed: label=did:key, kind=did:key, class=self-sovereign (ID-03/ID-04)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "observe",
+      "stage": "ROOT_GATE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "did not previously registered",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "UNIQUENESS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "root form did:key valid via dedicated path (self-sovereign)",
+      "laws": [
+        1
+      ],
+      "node": "observe",
+      "stage": "ROOT_FORMAT",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "did names exactly the presented key",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "KEY_BINDING",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "birth proof-of-possession: missing signature bytes",
+      "laws": [
+        2,
+        4
+      ],
+      "node": "record",
+      "stage": "POSSESSION",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "binding_type": "fido2",
+      "claimed_extra": "",
+      "did": "did:key:z85VhkFvgm5gZmdDfWaoTyxUhGMKfoT1ZCPk7AGfU3H3Y4nmKfubD8Wobuw5xFDZpygoJT9",
+      "identity_root": "did:key"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhkFvgm5gZmdDfWaoTyxUhGMKfoT1ZCPk7AGfU3H3Y4nmKfubD8Wobuw5xFDZpygoJT9",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: birth without proof-of-possession stays CLAIMED (L2)",
+    "observe": "birth request observed for did kind did:key",
+    "relate": "root bound to self-sovereign policy"
+  },
+  "receipt_id": "id-c6e74c199343",
+  "receipt_sig": "a5fa8eab0e92e1fb5c78bb390138d6e66ada8f11fc0b69bb816c5e437ef10f4c",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "BIRTH",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

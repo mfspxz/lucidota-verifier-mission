@@ -379,11 +379,135 @@ run("did-web-root",
 run("did-ion-root",
     lambda: _bad_root_birth("did:ion:EiClae73pTk5eYx8", "did:ion"),
     {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_FORMAT"})
-run("oidc-email-root",
-    lambda: _bad_root_birth(
-        None, "oidc-email",
-        '{"sub": "user@gmail.com", "iss": "https://accounts.google.com"}'),
+def _institutional_birth():
+    reg = IdentityRegistry()
+    return reg.birth("user@example.com", "oidc-email",
+                     claimed_extra='{"iss": "https://accounts.google.com"}',
+                     now=NOW)
+
+
+run("oidc-email-root-labeled",
+    lambda: _institutional_birth(),
+    {"attest_verdict": "VALID_ATTESTATION"})
+
+
+def oidc_email_cannot_rotate():
+    reg = IdentityRegistry()
+    rc, _ = reg.birth("user@example.com", "oidc-email", now=NOW)
+    assert rc["attest_verdict"] == "VALID_ATTESTATION", rc
+    assert rc["established"]["identity_root"] == "oidc-email"
+    assert rc["established"]["root_class"] == "institutional"
+    # institutional roots carry no key: cryptographic transitions fail closed
+    d2, x2, y2 = gen()
+    return reg.rotate("user@example.com", x2, y2, b"fakesig", now=NOW)
+
+
+run("oidc-email-cannot-rotate", oidc_email_cannot_rotate,
+    {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "KEY_STATE"})
+
+
+def unlabeled_root():
+    reg = IdentityRegistry()
+    d, x, y = gen()
+    did = did_key_from_pub(x, y)
+    return reg.birth(did, "", x, y, sign(d, il._stmt_birth(did)), now=NOW)
+
+
+run("unlabeled-root-rejected", unlabeled_root,
     {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_POLICY"})
+
+
+def unknown_label():
+    reg = IdentityRegistry()
+    d, x, y = gen()
+    did = did_key_from_pub(x, y)
+    return reg.birth(did, "did:peer", x, y, sign(d, il._stmt_birth(did)),
+                     now=NOW)
+
+
+run("unknown-label-rejected", unknown_label,
+    {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_POLICY"})
+
+
+def label_kind_mismatch():
+    # did:key string labeled oidc-email: root-blindness by another name
+    reg = IdentityRegistry()
+    d, x, y = gen()
+    did = did_key_from_pub(x, y)
+    return reg.birth(did, "oidc-email", x, y, sign(d, il._stmt_birth(did)),
+                     now=NOW)
+
+
+run("label-kind-mismatch-rejected", label_kind_mismatch,
+    {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_POLICY"})
+
+
+def email_didkey_label():
+    # email did labeled did:key: the label must match the structural kind
+    reg = IdentityRegistry()
+    d, x, y = gen()
+    return reg.birth("user@example.com", "did:key", x, y,
+                     sign(d, il._stmt_birth("user@example.com")), now=NOW)
+
+
+run("email-didkey-label-rejected", email_didkey_label,
+    {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_POLICY"})
+
+
+def forbidden_path_direct():
+    # ID-04: smuggle a forbidden root through the dedicated path directly.
+    # The path refuses it itself (defense-in-depth behind the gate).
+    try:
+        il.verify_self_sovereign_root("did:web:example.com", "did:web")
+    except il._LCReject as r:
+        assert r.stage == "ROOT_PATH", r.stage
+        receipt = {"receipt_id": "id-synthetic-path-refused",
+                   "attest_verdict": "INVALID_ATTESTATION",
+                   "authz_verdict": "NOT_EVALUATED",
+                   "checks": [{"stage": "ROOT_PATH", "verdict": "FAIL",
+                                "detail": "dedicated path refused did:web"}],
+                   "_synthetic": True}
+        return receipt, None
+    raise AssertionError("forbidden root entered the dedicated path")
+
+
+run("forbidden-path-direct-refused", forbidden_path_direct,
+    {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_PATH"})
+
+
+def kyc_marker_in_extra():
+    # did:key birth with a KYC marker smuggled in claimed_extra
+    reg = IdentityRegistry()
+    d, x, y = gen()
+    did = did_key_from_pub(x, y)
+    return reg.birth(did, "did:key", x, y, sign(d, il._stmt_birth(did)),
+                     claimed_extra='{"kyc_verified": true}', now=NOW)
+
+
+run("kyc-marker-in-extra-rejected", kyc_marker_in_extra,
+    {"attest_verdict": "INVALID_ATTESTATION", "fail_stage": "ROOT_POLICY"})
+
+
+def didkey_path_accepts_both_methods():
+    # the dedicated path handles did:key AND did:jwk (no blindness between
+    # the two permitted self-sovereign methods either)
+    d, x, y = gen()
+    dk = did_key_from_pub(x, y)
+    dj = il.did_jwk_from_pub(x, y)
+    bx1, by1 = il.verify_self_sovereign_root(dk, "did:key")
+    bx2, by2 = il.verify_self_sovereign_root(dj, "did:jwk")
+    assert (bx1, by1) == (x, y) and (bx2, by2) == (x, y)
+    receipt = {"receipt_id": "id-synthetic-path-both",
+               "attest_verdict": "VALID_ATTESTATION",
+               "authz_verdict": "NOT_EVALUATED",
+               "checks": [{"stage": "ROOT_PATH", "verdict": "PASS",
+                            "detail": "dedicated path parsed did:key+did:jwk"}],
+               "_synthetic": True}
+    return receipt, None
+
+
+run("didkey-didjwk-path-both", didkey_path_accepts_both_methods,
+    {"attest_verdict": "VALID_ATTESTATION"})
 
 
 def expired_delegation():

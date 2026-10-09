@@ -391,6 +391,14 @@ print(f"\nLANE E attack battery: {passed}/{total} passed")
 bad = [r for r in results if not r[1]]
 for name, ok, note, *_ in bad:
     print(f"  FAIL {name}: {note}")
+with open("battery-report.md") as f:
+    _existing = f.read()
+# Preserve the lifecycle section (identity_attacks.py owns everything from
+# its marker onward); this battery owns only the verifier section above it.
+_LC_MARKER = "<!-- LIFECYCLE-BATTERY -->"
+_lc_tail = ""
+if _LC_MARKER in _existing:
+    _lc_tail = "\n" + _existing.split(_LC_MARKER, 1)[1].rstrip() + "\n"
 with open("battery-report.md", "w") as f:
     f.write("# Lane E attack battery report\n\n")
     f.write(f"**{passed}/{total} passed** (fixed test time; pure-Python ES384, "
@@ -404,5 +412,7 @@ with open("battery-report.md", "w") as f:
                          if c["verdict"] == "FAIL") or "—"
         f.write(f"| {name} | {'PASS' if ok else 'FAIL ' + note} | {fails} | "
                 f"`receipts/{rc.get('receipt_id', '?')}.json` |\n")
+    if _lc_tail:
+        f.write(_LC_MARKER + _lc_tail)
 print("report: battery-report.md")
 sys.exit(0 if passed == total else 1)

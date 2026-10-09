@@ -1,0 +1,55 @@
+{
+  "adapter": "nvidia-nras",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "basis": "no evidence established; fail closed",
+    "decision": "DENY"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "empty JWKS: no keys",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "decide",
+      "stage": "JWKS_LOAD",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "no caller claim presented at this stage"
+  },
+  "established": {
+    "establishes": []
+  },
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY at JWKS_LOAD: empty JWKS: no keys"
+  },
+  "receipt_id": "att-163f2af840b0",
+  "receipt_sig": "9a281b162525d19abb806a92bf5ef109f76fb317358fdda3f21885e9e7fe637d",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "trust_domain": "nvidia-nras-test",
+  "ts": 1791402609.5300322
+}

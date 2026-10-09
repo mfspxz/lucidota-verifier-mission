@@ -1,0 +1,14 @@
+{
+  "body": {
+    "bundle_id": null,
+    "bundle_sha256": "dcce1d0c5e5f7a8607c1f04fc0ba5282a685bd228647bec83780fd1124db70bc",
+    "detail": "no trust anchor configured; cannot establish provenance of the RIM bundle specimen. RIM trust anchors are unpinned in this lane (BOUNDARY_UNVERIFIED).",
+    "does_not_establish": "RIM validation is NRAS-absorbed and unverified here; rim_bundle_id and rim_measurement_ref are caller-declared identifiers (CLAIMED), never verifier-derived (ESTABLISHED). This lane performs no CoRIM/CBOR/COSE validation and holds no pinned RIM trust anchor.",
+    "domain_status": "BOUNDARY_UNVERIFIED",
+    "reason_code": "RIM_NO_TRUST_ANCHOR",
+    "rim_claim_kind": "CLAIMED"
+  },
+  "receipt_kind": "rim-ingest-reject",
+  "sha256": "546b2d267c71cf1af54b1b2f5ce4ca710a4b0c51512c5e16ee9a95bb421d401b",
+  "ts": "2026-10-07T19:35:41.147686+00:00"
+}

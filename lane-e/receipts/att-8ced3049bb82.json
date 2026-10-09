@@ -1,0 +1,54 @@
+{
+  "adapter": "nvidia-nras",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "basis": "no evidence established; fail closed",
+    "decision": "DENY"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "key 'nv-eat-kid-test-1': kty=EC crv=P-256 (expected EC/P-384 for ES384)",
+      "laws": [
+        1
+      ],
+      "node": "decide",
+      "stage": "JWKS_LOAD",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "no caller claim presented at this stage"
+  },
+  "established": {
+    "establishes": []
+  },
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY at JWKS_LOAD: key 'nv-eat-kid-test-1': kty=EC crv=P-256 (expected EC/P-384 for ES384)"
+  },
+  "receipt_id": "att-8ced3049bb82",
+  "receipt_sig": "fcd3918aa954b19a80a7f4426b73743fa13e74409a0e1b155103a83505aedaca",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "trust_domain": "nvidia-nras-test",
+  "ts": 1791402609.528962
+}

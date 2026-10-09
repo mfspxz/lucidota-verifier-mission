@@ -1,0 +1,99 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "issuer status=COMPROMISED",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "ISSUER_ACTIVE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key k-b2770ae2a39a08aa usable (SECONDARY)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "record",
+      "stage": "KEY_USABLE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "issuer key material matches pinned slot",
+      "laws": [
+        1
+      ],
+      "node": "record",
+      "stage": "KEY_MATCH",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "parent delegation TAINTED: tainted/revoked parents cannot delegate",
+      "laws": [
+        4
+      ],
+      "node": "relate",
+      "stage": "PARENT",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "caveats": {
+        "actions": [
+          "read"
+        ],
+        "not_after": 1760003600,
+        "not_before": 1759999990,
+        "resources": [
+          "/data/"
+        ]
+      },
+      "issuer_did": "did:key:z85VhfcssnfqxftufKg62NqaH22CVJk8MnLash54dWUNnPRw8HDDJy1zcvFRWqKGN7uJjgT",
+      "issuer_kid": "k-b2770ae2a39a08aa",
+      "parent_id": "del-ba0807466eba",
+      "subject_did": "did:key:z85VhfcssnfqxftufKg62NqaH22CVJk8MnLash54dWUNnPRw8HDDJy1zcvFRWqKGN7uJjgT"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhfcssnfqxftufKg62NqaH22CVJk8MnLash54dWUNnPRw8HDDJy1zcvFRWqKGN7uJjgT",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: PARENT failed"
+  },
+  "receipt_id": "id-ca50f07b9ca6",
+  "receipt_sig": "df295d73813ce22016983b212eb1ed62d9b8325188216f90528128c8893d9a45",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "DELEGATION_ISSUE",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

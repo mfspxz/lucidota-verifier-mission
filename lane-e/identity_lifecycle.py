@@ -11,10 +11,21 @@
 #   L3: Observation doesn't create authority.
 #   L4: A verifier that cannot reject is not a verifier.
 #
-# IDENTITY DOCTRINE (from lane-g/identity-doctrine.md), enforced as CODE:
-#   ALLOWED roots:  did:key / did:jwk (purely cryptographic, no registry,
-#                   no KYC, offline-generable). did:web/did:ion FORBIDDEN
-#                   (registry / anchoring infra = someone else's authority).
+# IDENTITY DOCTRINE (from lane-g/identity-doctrine.md + Amendment-4
+# direction, ledger seq=amendment-4-direction, 2026-10-07), enforced as CODE:
+#   ID-03 identity_root LABELS at establishment (three, distinct):
+#     oidc-email — INSTITUTIONAL class (permitted, distinctly labeled)
+#     did:key    — SELF_SOVEREIGN class (purely cryptographic, no registry,
+#                  no KYC, offline-generable)
+#     did:jwk    — SELF_SOVEREIGN class
+#   ID-04 no root-blindness: did:key/did:jwk traverse a DEDICATED
+#   verification path; forbidden roots die at the GATE (gate_root) and
+#   never enter verification.
+#   FORBIDDEN roots (REJECTED at gate, receipted): government ID
+#   verification, bank-KYC / any KYC flow, phone-number-as-identity
+#   (carrier KYC), info-harvesting IdPs, did:web, did:ion (registry /
+#   anchoring infra = someone else's authority). A bank or government
+#   ASSERTING identity is THEIR assertion, not our evidence (L2).
 #   Device binding: FIDO2/passkeys, TOTP, USB keys (device-possession
 #                   evidence; never identity by themselves, L2/L3).
 #   Delegation:     macaroon/biscuit-style attenuable capability tokens.
@@ -23,12 +34,6 @@
 #                   evidence, never institutional attestation. Vouchers are
 #                   pre-registered self-sovereign DIDs; an outsider has no
 #                   path in except through pre-registration.
-#   FORBIDDEN roots (REJECTED at intake, receipted): government ID
-#                   verification, bank-KYC / any KYC flow, phone-number-as-
-#                   identity (carrier KYC), info-harvesting IdPs (OIDC email
-#                   etc.). A bank or government ASSERTING identity is THEIR
-#                   assertion, not our evidence (L2). Names don't create
-#                   provenance (L1).
 #
 # LIFECYCLE: birth -> issuance -> rotation -> revocation -> expiry ->
 #            compromise -> recovery -> delegation -> termination.
@@ -69,19 +74,41 @@ ADAPTER = "identity-lifecycle"
 
 # ---------------------------------------------------------------- identity roots
 
-ALLOWED_ROOTS = ("did:key", "did:jwk")
+# AMENDMENT-4 DIRECTION (ledger seq=amendment-4-direction, 2026-10-07 —
+# delegated by Zackary Camoran: "Donwhatever").
+#   ID-03: identity_root is LABELED at establishment. Three distinct labels:
+#     "oidc-email" — INSTITUTIONAL class (permitted, distinctly labeled)
+#     "did:key"    — SELF_SOVEREIGN class
+#     "did:jwk"    — SELF_SOVEREIGN class
+#   Policy distinguishes institutional from self-sovereign roots.
+#   ID-04: did:key/did:jwk traverse a DEDICATED verification path that
+#   cannot be confused with forbidden-root paths. Forbidden roots are
+#   REJECTED AT THE GATE and never enter verification.
+IDENTITY_ROOT_LABELS = ("oidc-email", "did:key", "did:jwk")
+SELF_SOVEREIGN_ROOTS = ("did:key", "did:jwk")
+INSTITUTIONAL_ROOTS = ("oidc-email",)
+ROOT_CLASSES = {"oidc-email": "institutional",
+               "did:key": "self-sovereign",
+               "did:jwk": "self-sovereign"}
 
-# Anything smelling of institutional attestation is rejected at intake.
-# This is ID-03/ID-04 (lane-g) closed as code: identity_root labeling at
-# establishment, root-blindness eliminated.
+ALLOWED_ROOTS = SELF_SOVEREIGN_ROOTS  # legacy alias; use the labeled sets
+
+# Forbidden roots (Amendment 4 hard law, ledger seq 361/362): government ID,
+# bank-KYC / any KYC flow, phone-number-as-identity, info-harvesting IdPs,
+# did:web, did:ion. Rejected at the GATE (gate_root), never enter the
+# verification path. NOTE: "oidc"/"email"/"@" are NOT markers here — the
+# oidc-email label is a permitted institutional root (ID-03); marker
+# scanning them would false-positive the permitted label.
 FORBIDDEN_ROOT_MARKERS = (
     "kyc", "bank", "govt", "government", "passport", "driver",
     "license", "national-id", "ssn", "sin", "aadhaar",
     "phone", "tel:", "carrier", "sim", "sms-otp",
-    "oidc", "oauth", "openid", "idp", "sso", "saml",
-    "did:web", "did:ion", "facebook", "google", "apple-id",
-    "email", "@",
 )
+
+# DID-method kinds that are structurally forbidden (registry/anchoring
+# infra or carrier KYC = someone else's authority). classify_did kinds
+# "did:web", "did:ion", "phone", "other" can never be labeled.
+FORBIDDEN_DID_KINDS = ("did:web", "did:ion", "phone", "other")
 
 ALLOWED_BINDING_TYPES = ("fido2", "passkey", "totp", "usb-key")
 
@@ -230,35 +257,78 @@ def classify_did(did: str):
     return "other"
 
 
-def check_root_policy(did: str, identity_root: str, claimed_extra=""):
-    """Amendment 4 as code. REJECTS: non-self-sovereign DID methods,
-    KYC/bank/govt/phone/OIDC-shaped roots, forbidden markers anywhere in
-    the root claim. (L1, L2, L4)"""
+def gate_root(did: str, identity_root: str, claimed_extra=""):
+    """THE GATE (ID-04). Classifies the root claim and returns the labeled
+    kind + root class. Forbidden roots are REJECTED HERE — they never enter
+    the verification path. Unlabeled roots are rejected (ID-03: the label
+    is mandatory at establishment).
+
+    Returns (label, kind, root_class). Raises _LCReject on any refusal.
+    Laws: L1 (names don't create provenance — the label must match the
+    structural kind), L4 (a verifier that cannot reject is not a verifier).
+    """
     kind = classify_did(did)
-    if kind not in ALLOWED_ROOTS:
-        detail = (f"identity root {kind!r} FORBIDDEN by Amendment 4 "
-                  f"(allowed: {ALLOWED_ROOTS})")
+    # ID-04: structurally forbidden kinds die at the gate (ROOT_FORMAT) —
+    # they can never be labeled, so this check comes before the label
+    # check. Forbidden roots never enter the verification path.
+    if kind in FORBIDDEN_DID_KINDS:
+        detail = (f"identity root kind {kind!r} FORBIDDEN by Amendment 4")
         if kind in ("did:web", "did:ion"):
             detail += " — registry/anchoring infra is someone else's authority"
         raise _LCReject("ROOT_FORMAT", detail, (1, 4), "observe")
-    if identity_root not in ALLOWED_ROOTS:
-        raise _LCReject("ROOT_POLICY",
-                        f"identity_root={identity_root!r} not in allowed "
-                        f"{ALLOWED_ROOTS} (Amendment 4)", (1, 4), "relate")
-    # Marker scan applies ONLY to the human-supplied root claim, never to
-    # the did string itself: a did:key/did:jwk is pure key encoding and
-    # cannot smuggle a claim, while substring-scanning base58 key material
-    # false-positives ("sin"/"sim" etc. occur in random base58). The did
-    # side is covered structurally by classify_did (exact prefixes).
+    # ID-03: the label is mandatory and must be one of the three.
+    if not identity_root or identity_root not in IDENTITY_ROOT_LABELS:
+        raise _LCReject(
+            "ROOT_POLICY",
+            f"identity_root={identity_root!r} unlabeled or unknown: "
+            f"establishment requires one of {IDENTITY_ROOT_LABELS} "
+            f"(ID-03: label at establishment)", (1, 4), "relate")
+    # ID-03: the label must match the structural kind. A did:key string
+    # labeled "oidc-email" (or vice versa) is root-blindness by another
+    # name — rejected.
+    expected_kind = {"did:key": "did:key", "did:jwk": "did:jwk",
+                     "oidc-email": "email"}[identity_root]
+    if kind != expected_kind:
+        raise _LCReject(
+            "ROOT_POLICY",
+            f"label/kind mismatch: label={identity_root!r} requires kind "
+            f"{expected_kind!r}, got kind {kind!r} (ID-03/ID-04: no "
+            f"root-blindness)", (1, 4), "relate")
+    # Marker scan on the human-supplied label + extra (defense in depth;
+    # the did string itself is covered structurally by classify_did).
     blob = f"{identity_root}\n{claimed_extra}".lower()
     for marker in FORBIDDEN_ROOT_MARKERS:
         if marker in blob:
             raise _LCReject(
                 "ROOT_POLICY",
                 f"forbidden identity-root marker {marker!r} in root claim "
-                f"(Amendment 4: no KYC/bank/govt/phone/IdP roots; an "
+                f"(Amendment 4: no KYC/bank/govt/phone roots; an "
                 f"institution asserting identity is THEIR assertion, "
                 f"not our evidence — L2)", (1, 2, 4), "relate")
+    return identity_root, kind, ROOT_CLASSES[identity_root]
+
+
+def verify_self_sovereign_root(did: str, kind: str):
+    """DEDICATED VERIFICATION PATH (ID-04). Only did:key/did:jwk enter.
+    Any other kind raises — root-blindness is structurally impossible:
+    the gate rejects forbidden roots before they arrive, and this path
+    refuses them itself as defense-in-depth. Returns (x, y)."""
+    if kind == "did:key":
+        return parse_did_key(did)
+    if kind == "did:jwk":
+        return parse_did_jwk(did)
+    raise _LCReject(
+        "ROOT_PATH",
+        f"self-sovereign verification path given kind {kind!r}: "
+        f"refused (ID-04: forbidden roots never enter this path)", (1, 4),
+        "observe")
+
+
+def check_root_policy(did: str, identity_root: str, claimed_extra=""):
+    """Amendment 4 as code (legacy entry point; delegates to the gate).
+    REJECTS: unlabeled roots, non-self-sovereign DID methods, label/kind
+    mismatches, KYC/bank/govt/phone markers. (L1, L2, L4)"""
+    gate_root(did, identity_root, claimed_extra)
 
 
 # ---------------------------------------------------------------- key helpers
@@ -468,12 +538,20 @@ class IdentityRegistry:
 
     # -- BIRTH -----------------------------------------------------------
 
-    def birth(self, did, identity_root, pub_x, pub_y, proof_sig,
-              device_id="", binding_type="fido2", claimed_extra="",
-              now=None):
-        """BIRTH: a self-sovereign root comes into being. ESTABLISHED only
-        on (a) allowed root form, (b) allowed root policy, (c) uniqueness,
-        (d) proof-of-possession signature by the claimed key."""
+    def birth(self, did, identity_root, pub_x=None, pub_y=None,
+              proof_sig=None, device_id="", binding_type="fido2",
+              claimed_extra="", now=None):
+        """BIRTH: an identity root comes into being, LABELED at
+        establishment (ID-03). Two classes:
+
+        SELF_SOVEREIGN (did:key / did:jwk): ESTABLISHED only on (a) gate
+          pass, (b) dedicated-path structural parse, (c) uniqueness,
+          (d) proof-of-possession signature by the claimed key.
+        INSTITUTIONAL (oidc-email): labeled distinctly at establishment;
+          no cryptographic proof-of-possession is possible, so the
+          establishment records ROOT_LABELED_INSTITUTIONAL — the root is
+          tracked, never self-sovereign. Cryptographic transitions fail
+          closed (no CURRENT key)."""
         now = time.time() if now is None else now
         claimed = {"did": did, "identity_root": identity_root,
                    "binding_type": binding_type,
@@ -502,19 +580,14 @@ class IdentityRegistry:
         except _LCReject as r:
             return fail(r.stage, r.node, r.detail, r.laws)
 
-        # OBSERVE/RELATE: root form + root policy (Amendment 4 as code)
+        # THE GATE (ID-04): forbidden/unlabeled/mismatched roots die here,
+        # never entering verification. Returns the labeled kind + class.
         try:
-            check_root_policy(did, identity_root, claimed_extra)
-            if kind == "did:key":
-                bx, by = parse_did_key(did)
-            else:
-                bx, by = parse_did_jwk(did)
-            check("ROOT_FORMAT", "observe", True,
-                  f"root form {kind} valid (self-sovereign)", (1,))
-            check("ROOT_POLICY", "relate", True,
-                  f"identity_root={identity_root} allowed; no forbidden "
-                  f"markers (Amendment 4)", (1, 2))
-            loop["relate"] = "root bound to self-sovereign policy"
+            label, kind, root_class = gate_root(did, identity_root,
+                                                claimed_extra)
+            check("ROOT_GATE", "observe", True,
+                  f"gate passed: label={label}, kind={kind}, "
+                  f"class={root_class} (ID-03/ID-04)", (1, 4))
         except _LCReject as r:
             return fail(r.stage, r.node, r.detail, r.laws)
 
@@ -524,6 +597,41 @@ class IdentityRegistry:
                         "did already registered (no double birth)", (4,))
         check("UNIQUENESS", "record", True, "did not previously registered",
               (4,))
+
+        # ---- INSTITUTIONAL path (oidc-email): labeled, tracked, never
+        # ---- self-sovereign. No key, no possession proof possible.
+        if root_class == "institutional":
+            ident = IdentityRecord(did=did, identity_root=label,
+                                   born_ts=now)
+            self.identities[did] = ident
+            established = {
+                "establishes": ["ROOT_LABELED_INSTITUTIONAL"],
+                "did": did, "identity_root": label,
+                "root_class": "institutional",
+                "status": "ACTIVE",
+                "note": ("institutional root: labeled at establishment "
+                         "(ID-03); carries no self-sovereign authority; "
+                         "cryptographic transitions fail closed (no key)"),
+            }
+            loop["decide"] = ("ESTABLISHED: institutional identity root "
+                              "labeled; tracked, not self-sovereign")
+            check("ESTABLISH", "decide", True,
+                  "institutional root labeled and recorded", (4,))
+            return self._finish("BIRTH", did, checks, loop, claimed,
+                                established, "VALID_SIGNATURE",
+                                "VALID_ATTESTATION", "SUPPORTED", now)
+
+        # ---- SELF_SOVEREIGN path: the DEDICATED verification path
+        # ---- (ID-04). Forbidden roots cannot reach here (gate), and the
+        # ---- path refuses them itself as defense-in-depth.
+        try:
+            bx, by = verify_self_sovereign_root(did, kind)
+            check("ROOT_FORMAT", "observe", True,
+                  f"root form {kind} valid via dedicated path "
+                  f"(self-sovereign)", (1,))
+            loop["relate"] = "root bound to self-sovereign policy"
+        except _LCReject as r:
+            return fail(r.stage, r.node, r.detail, r.laws)
 
         # RECORD: the did must actually name THIS key (L1: the name must be
         # the key, not a label stuck on a key)
@@ -562,7 +670,7 @@ class IdentityRegistry:
 
         # DECIDE: establish
         kid = key_fingerprint(pub_x, pub_y)
-        ident = IdentityRecord(did=did, identity_root=kind, born_ts=now,
+        ident = IdentityRecord(did=did, identity_root=label, born_ts=now,
                                current_kid=kid)
         ident.keys[kid] = KeySlot(
             kid=kid, x=pub_x, y=pub_y, status="CURRENT", issued_ts=now,
@@ -572,7 +680,8 @@ class IdentityRegistry:
         established = {
             "establishes": ["ROOT_SELF_SOVEREIGN", "POSSESSION_PROVEN",
                             "KEY_CURRENT"],
-            "did": did, "identity_root": kind, "kid": kid,
+            "did": did, "identity_root": label,
+            "root_class": "self-sovereign", "kid": kid,
             "status": "ACTIVE",
         }
         loop["decide"] = ("ESTABLISHED: self-sovereign identity born; "

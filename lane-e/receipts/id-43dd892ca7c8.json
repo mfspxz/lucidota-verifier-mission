@@ -1,0 +1,70 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "CLAIMED_ONLY",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "identity known, status=ACTIVE",
+      "laws": [
+        4
+      ],
+      "node": "observe",
+      "stage": "IDENTITY",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no pre-registered recovery path 'my-own-assertion': recovery by self-assertion is REJECTED (L2/L3). Register a path BEFORE you need it.",
+      "laws": [
+        2,
+        3,
+        4
+      ],
+      "node": "relate",
+      "stage": "PATH_PREREGISTERED",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "did": "did:key:z85VhoyFpaM9vXhcDDDFyq7TaqGrtpfYGeHTwX2G2roFRK4Nj6GzdoMYg8yMEGnGASE3DJY",
+      "path_id": "my-own-assertion"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhoyFpaM9vXhcDDDFyq7TaqGrtpfYGeHTwX2G2roFRK4Nj6GzdoMYg8yMEGnGASE3DJY",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: PATH_PREREGISTERED failed"
+  },
+  "receipt_id": "id-43dd892ca7c8",
+  "receipt_sig": "81a0f9fd365cde505a28ea5292608b61c2653fcfdfd82e8b0aa9e825a1d5dc67",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "RECOVERY",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}

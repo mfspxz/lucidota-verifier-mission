@@ -26,9 +26,17 @@ until that direction lands.
 - **How to verify:** re-run the Lane E battery and read
   `~/workspace/verifier-mission/lane-e/battery-report.md`; require the
   battery at full green with ID-03/ID-04 closed (not out-of-scope).
-- **Current status:** PENDING. Battery is 35/37; ID-03/ID-04 are open
-  integration-review items awaiting Zackary's Amendment-4 direction.
-  Identity-lifecycle work is in flight on the night shift.
+- **Current status:** PARTIAL. ID-03/ID-04 are now CLOSED as code
+  (2026-10-07, Amendment-4 direction ledger seq=amendment-4-direction):
+  `identity_root` labeled at establishment (`oidc-email` institutional /
+  `did:key`+`did:jwk` self-sovereign, three distinct labels); `did:key`/
+  `did:jwk` traverse a dedicated verification path (`verify_self_sovereign_root`)
+  with forbidden roots rejected at the gate (`gate_root`) — never entering
+  verification. Canonical battery: **68/68** (32/32 verifier + 36/36 lifecycle,
+  re-run 2026-10-07; the "35/37" line below and lane-g's "33/37" are stale —
+  see battery-report.md drift-resolution note). Remaining for full AC-01:
+  `bind_verification` contract satisfaction and INV4 demonstration (separate
+  lane-F integration scope, not lane-e standalone).
 
 ## AC-02 — Lane G green (incl. new execution-record/witness battery)
 
@@ -67,9 +75,15 @@ until that direction lands.
   `identity_root` labels exist; which roots policy requires).
 - **How to verify:** his written confirmation recorded in the ledger
   (attributed to him, with the direction text), not an agent summary.
-- **Current status:** PENDING. Doctrine recorded from his hard-law
-  statement (ledger seq 361/362), but the direction on identity roots
-  for integration (ID-03/ID-04) is explicitly listed as "Needs Zackary."
+- **Current status:** DECIDED (2026-10-07). Zackary delegated the
+  direction explicitly ("Donwhatever", 2026-10-07 ~12:48 PDT) — recorded in
+  the ledger as seq=amendment-4-direction, actor lucidota, delegated_by
+  Zackary Camoran. Direction: `identity_root` labels `oidc-email`
+  (institutional) / `did:key`+`did:jwk` (self-sovereign) at establishment;
+  forbidden roots (govt-id, kyc, phone, harvest-idp, did:web, did:ion)
+  rejected at the gate, never entering the verification path. Implemented
+  in lane-e (`gate_root`, `verify_self_sovereign_root`, three-label
+  `birth`); battery 68/68. This unblocks AC-01's ID-03/ID-04 portion.
 
 ## AC-05 — DESK_AUTHORITY_KEY / DESK_RUNNERS custody confirmed
 

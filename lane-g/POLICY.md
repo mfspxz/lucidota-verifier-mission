@@ -84,7 +84,7 @@ remains the real remediation") stays open and assigned to the operator.
 
 | Call site | Custody class | Action |
 |---|---|---|
-| `mcp-servers/experiment-desk/server.py:977` (`Desk._witness_gate`) — deployment resolve path; roots from `DESK_WITNESSES` env | software-held (env-provisioned) | `min_witnesses` from `DESK_WITNESS_QUORUM`, default 2 (this lane) |
+| `mcp-servers/experiment-desk/server.py:985` (`Desk._witness_gate`, W-CONFIG site at 1039–1040) — deployment resolve path; roots from `DESK_WITNESSES` env | software-held (env-provisioned) | `min_witnesses` from `DESK_WITNESS_QUORUM`, default 2 (this lane) |
 | `verifier-mission/integration-test-1.py:111` — test composition harness; synthetic hex keys | software-held (test fixtures) | `min_witnesses=2`, two witnesses minted (this lane) |
 | `lane-g/battery/w_attacks.py`, `kb_attacks.py` — attack batteries; synthetic keys | test fixtures (not deployments) | default 1 kept; KB-07/KB-08 already parameterize quorum — no change |
 | `cloud-service/redteam-r2/witness/exploit_witness.py` — attacker tooling | n/a (adversary side) | no change |

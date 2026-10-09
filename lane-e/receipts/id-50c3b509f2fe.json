@@ -1,0 +1,81 @@
+{
+  "adapter": "identity-lifecycle",
+  "attest_verdict": "INVALID_ATTESTATION",
+  "authorized": {
+    "action": null,
+    "basis": "negative capability: this module establishes lifecycle facts; it never authorizes. Authorization is a separate policy stage. A SUPPORTED delegation is not an AUTHORIZED action.",
+    "decision": "NOT_EVALUATED"
+  },
+  "authz_verdict": "NOT_EVALUATED",
+  "checks": [
+    {
+      "detail": "did parses; kind=did:key",
+      "laws": [
+        2
+      ],
+      "node": "observe",
+      "stage": "STRUCTURAL",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "gate passed: label=did:key, kind=did:key, class=self-sovereign (ID-03/ID-04)",
+      "laws": [
+        1,
+        4
+      ],
+      "node": "observe",
+      "stage": "ROOT_GATE",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "did already registered (no double birth)",
+      "laws": [
+        4
+      ],
+      "node": "record",
+      "stage": "UNIQUENESS",
+      "verdict": "FAIL"
+    }
+  ],
+  "claimed": {
+    "note": "UNTRUSTED caller input. Recorded verbatim; never consulted by establishment. (L3)",
+    "value": {
+      "binding_type": "fido2",
+      "claimed_extra": "",
+      "did": "did:key:z85VhrogfvhovXpuET7d8EefmMa5RRd8zwgBKC6PA9NzJFxLPcgd5taBvmWDK498yrpxCAW",
+      "identity_root": "did:key"
+    }
+  },
+  "established": {},
+  "identity_did": "did:key:z85VhrogfvhovXpuET7d8EefmMa5RRd8zwgBKC6PA9NzJFxLPcgd5taBvmWDK498yrpxCAW",
+  "laws": [
+    {
+      "id": 1,
+      "statement": "Names don't create provenance."
+    },
+    {
+      "id": 2,
+      "statement": "Assertions don't create evidence."
+    },
+    {
+      "id": 3,
+      "statement": "Observation doesn't create authority."
+    },
+    {
+      "id": 4,
+      "statement": "A verifier that cannot reject is not a verifier."
+    }
+  ],
+  "loop": {
+    "decide": "DENY: UNIQUENESS failed (did already registered (no double birth))",
+    "observe": "birth request observed for did kind did:key"
+  },
+  "receipt_id": "id-50c3b509f2fe",
+  "receipt_sig": "0f4bb33e5b92552e9f16a428844416636fe9bca8605c0f354dae011f3fba7af9",
+  "receipt_sig_note": "HMAC-SHA256 with machine-local key: proves this receipt was minted by this verifier instance. NOT a trust root. (Sigstore/Rekor analog: our receipts/ log is the append-only transparency record of verification events.)",
+  "sig_verdict": "INVALID_SIGNATURE",
+  "supported_verdict": "NOT_EVALUATED",
+  "transition": "BIRTH",
+  "trust_domain": "identity-lifecycle",
+  "ts": 1760000000
+}
