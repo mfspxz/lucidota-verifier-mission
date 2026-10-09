@@ -156,7 +156,7 @@ def p4_desk_fail_closed_on_bad_config():
         os.environ["DESK_WITNESSES"] = json.dumps(
             {"wit-1": _WIT1_KEY.hex(), "wit-2": _WIT2_KEY.hex()})
         os.environ["DESK_WITNESS_QUORUM"] = "bogus"
-        v = desk._witness_gate("exp-p4", b"{}", [])
+        v = desk._witness_gate("exp-p4", "row-p4", b"{}", [])
         check("P4 malformed DESK_WITNESS_QUORUM -> W-CONFIG REJECT",
               v["verdict"] == "REJECT" and v.get("failed_check") == "W-CONFIG",
               f"verdict={v['verdict']} check={v.get('failed_check')}")
