@@ -1,0 +1,36 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "vm",
+  "contracts": [
+    {
+      "description": "Verify an identity claim",
+      "input_schema": {
+        "properties": {
+          "claim": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "read_only",
+      "op": "verify"
+    }
+  ],
+  "description": "Lane E identity verifier.",
+  "name": "verifier-mission-lane-e",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}

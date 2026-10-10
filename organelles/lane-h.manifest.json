@@ -1,0 +1,36 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "vm",
+  "contracts": [
+    {
+      "description": "Run the phase-2 audit",
+      "input_schema": {
+        "properties": {
+          "scope": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "read_only",
+      "op": "audit"
+    }
+  ],
+  "description": "Lane H phase-2 completion audit. Dir-mode: no single entrypoint; invoke via the lane-h receipts/phase2 harness.",
+  "name": "verifier-mission-lane-h",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}

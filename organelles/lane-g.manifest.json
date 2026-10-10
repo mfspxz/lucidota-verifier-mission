@@ -1,0 +1,39 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [
+      "verifier-mission.lane-g:write"
+    ],
+    "mutation_class": "write",
+    "required_capability": null
+  },
+  "codon": "vm",
+  "contracts": [
+    {
+      "description": "Run a battery cell",
+      "input_schema": {
+        "properties": {
+          "cell": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "write",
+      "op": "run",
+      "required_capability": "verifier-mission.lane-g:write"
+    }
+  ],
+  "description": "Lane G attack battery cells (witness binding runner).",
+  "name": "verifier-mission-lane-g",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}

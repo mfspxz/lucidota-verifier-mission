@@ -1,0 +1,36 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "vm",
+  "contracts": [
+    {
+      "description": "Run integration checks",
+      "input_schema": {
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "read_only",
+      "op": "check_integration"
+    }
+  ],
+  "description": "Lane F integration checks. Dir-mode: no single entrypoint; invoke via the lane-f integration harness.",
+  "name": "verifier-mission-lane-f",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,39 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [
+      "verifier-mission.lane-b:external"
+    ],
+    "mutation_class": "external_effect",
+    "required_capability": null
+  },
+  "codon": "vm",
+  "contracts": [
+    {
+      "description": "Run an OR probe phase",
+      "input_schema": {
+        "properties": {
+          "phase": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "external_effect",
+      "op": "probe",
+      "required_capability": "verifier-mission.lane-b:external"
+    }
+  ],
+  "description": "Lane B OpenRouter probe (network egress).",
+  "name": "verifier-mission-lane-b",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}
