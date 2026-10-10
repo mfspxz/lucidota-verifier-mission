@@ -2,7 +2,7 @@
   "authority": {
     "declared_valence": "candidate",
     "granted_capabilities": [
-      "verifier-mission.lane-c:exec"
+      "verifier-mission.lane-c.exec"
     ],
     "mutation_class": "write",
     "required_capability": null
@@ -21,7 +21,7 @@
       },
       "mutation_class": "write",
       "op": "exec",
-      "required_capability": "verifier-mission.lane-c:exec"
+      "required_capability": "verifier-mission.lane-c.exec"
     }
   ],
   "description": "Hardened subprocess executor (reference confinement implementation).",

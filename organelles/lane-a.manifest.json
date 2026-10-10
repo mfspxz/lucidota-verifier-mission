@@ -2,7 +2,7 @@
   "authority": {
     "declared_valence": "candidate",
     "granted_capabilities": [
-      "verifier-mission.lane-a:attest"
+      "verifier-mission.lane-a.attest"
     ],
     "mutation_class": "write",
     "required_capability": null
@@ -21,7 +21,7 @@
       },
       "mutation_class": "write",
       "op": "attest",
-      "required_capability": "verifier-mission.lane-a:attest"
+      "required_capability": "verifier-mission.lane-a.attest"
     }
   ],
   "description": "NVIDIA NRAS/EAT/JWKS/RIM trust-domain attestation adapter.",
