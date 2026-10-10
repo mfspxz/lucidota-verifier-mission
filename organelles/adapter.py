@@ -36,7 +36,7 @@ TIMEOUT_SECS = 600  # matches execution.json resource_envelope.wall_time_secs
 # No business logic. lane-f/lane-h have no callable entrypoint (see MAPPING.md)
 # and are deliberately excluded, not dir-moded.
 DISPATCH = {
-    ('va', 'attest'): ('py', 'lane-a/attest.py'),
+    ('vm', 'attest'): ('py', 'lane-a/attest.py'),
     ('vb', 'probe'): ('py', 'lane-b/scripts/probe_phase1.py'),
     ('vc', 'exec'): ('py', 'lane-c/hardened_exec.py'),
     ('vd', 'check_doctrine'): ('py', 'lane-d/doctrine.py'),

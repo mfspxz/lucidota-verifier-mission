@@ -11,7 +11,7 @@ and lane-h recorded as deliberate exclusions with reasons.
 
 | Unit | Source | Organelle op | Decision |
 |---|---|---|---|
-| verifier-mission-lane-a (`va`) | `lane-a/attest.py` | `attest` | **Bespoke.** NVIDIA NRAS/EAT/JWKS/RIM trust-domain adapter: DISCOVER (fetch JWKS) → read-only PROBE → receipt → local VERIFY → adversarial test. Hardware-attestation domain; no ref organelle does attestation. |
+| verifier-mission-lane-a (`vm`) | `lane-a/attest.py` | `attest` | **Bespoke.** NVIDIA NRAS/EAT/JWKS/RIM trust-domain adapter: DISCOVER (fetch JWKS) → read-only PROBE → receipt → local VERIFY → adversarial test. Hardware-attestation domain; no ref organelle does attestation. |
 | verifier-mission-lane-b (`vb`) | `lane-b/scripts/probe_phase1.py` | `probe` | **Bespoke.** Phase-1 read-only discovery probe; logs to ledger on completion, prints only redacted fields. A discovery probe, not `ref-scrape-extract` (no content extraction — surface discovery). |
 | verifier-mission-lane-c (`vc`) | `lane-c/hardened_exec.py` | `exec` | **Bespoke.** Hardened subprocess executor (reference confinement implementation): resource limits, read-only mounts, no-net options stated honestly per-call. Process confinement is not among the 12 refs. |
 | verifier-mission-lane-d (`vd`) | `lane-d/doctrine.py` | `check_doctrine` | **Bespoke.** Verifier-doctrine mapping for Kubernetes provenance. Pure, deterministic, synthetic fixtures only — never touches a live cluster. Proven valence (deterministic mapping). |

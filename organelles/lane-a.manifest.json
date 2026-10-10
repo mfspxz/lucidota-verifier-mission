@@ -7,7 +7,7 @@
     "mutation_class": "write",
     "required_capability": null
   },
-  "codon": "va",
+  "codon": "vm",
   "contracts": [
     {
       "description": "Run attestation pipeline: DISCOVER -> PROBE -> receipt -> VERIFY -> adversarial test",

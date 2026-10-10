@@ -49,7 +49,7 @@
   "tier": "B",
   "units": {
     "verifier-mission-lane-a": {
-      "codon": "va",
+      "codon": "vm",
       "note": "JWKS fetch egress",
       "wall_time_secs": 600
     },
