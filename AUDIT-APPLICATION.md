@@ -129,7 +129,7 @@ their own measured runs — conformant.
 
 ## Commits
 
-- TBD (filled at commit time)
+- `e552335` (brutal-audit: R-8 PROVENANCE.md + R-9 VERDICT-SCHEMA.md + AUDIT-APPLICATION.md)
 
 ## Test counts
 
