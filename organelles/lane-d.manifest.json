@@ -1,17 +1,17 @@
 {
   "authority": {
-    "declared_valence": "candidate",
+    "declared_valence": "proven",
     "granted_capabilities": [],
     "mutation_class": "read_only",
     "required_capability": null
   },
-  "codon": "vm",
+  "codon": "vd",
   "contracts": [
     {
-      "description": "Run doctrine checks",
+      "description": "Map a provenance record against verifier doctrine",
       "input_schema": {
         "properties": {
-          "target": {
+          "record": {
             "type": "string"
           }
         },
@@ -21,7 +21,7 @@
       "op": "check_doctrine"
     }
   ],
-  "description": "Lane D doctrine checks.",
+  "description": "Verifier-doctrine mapping for Kubernetes provenance (pure, deterministic, synthetic fixtures).",
   "name": "verifier-mission-lane-d",
   "receipt_policy": {
     "algorithm": "sha256",

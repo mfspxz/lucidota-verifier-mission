@@ -33,7 +33,7 @@
     "policy": "subprocess-only"
   },
   "repo": "verifier-mission",
-  "repo_head": "a551a2f2370f9258ccaea799257132a62374619d",
+  "repo_head": "bfb94a59cb309dd0616bdbbbf71ead3cd6fd78dd",
   "resource_envelope": {
     "cpu_cores": 2,
     "io_mb": 512,
@@ -46,5 +46,34 @@
     "note": "capability names only in manifests; secret values never in env, logs, receipts, or manifests",
     "policy": "vault-ref-only"
   },
-  "tier": "B"
+  "tier": "B",
+  "units": {
+    "verifier-mission-lane-a": {
+      "codon": "va",
+      "note": "JWKS fetch egress",
+      "wall_time_secs": 600
+    },
+    "verifier-mission-lane-b": {
+      "codon": "vb",
+      "wall_time_secs": 300
+    },
+    "verifier-mission-lane-c": {
+      "codon": "vc",
+      "note": "spawns confined subprocesses",
+      "wall_time_secs": 300
+    },
+    "verifier-mission-lane-d": {
+      "codon": "vd",
+      "wall_time_secs": 120
+    },
+    "verifier-mission-lane-e": {
+      "codon": "ve",
+      "wall_time_secs": 300
+    },
+    "verifier-mission-lane-g": {
+      "codon": "vg",
+      "note": "prototype valence",
+      "wall_time_secs": 300
+    }
+  }
 }

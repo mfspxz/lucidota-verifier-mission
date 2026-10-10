@@ -2,18 +2,18 @@
   "authority": {
     "declared_valence": "candidate",
     "granted_capabilities": [
-      "verifier-mission.lane-a:write"
+      "verifier-mission.lane-a:attest"
     ],
     "mutation_class": "write",
     "required_capability": null
   },
-  "codon": "vm",
+  "codon": "va",
   "contracts": [
     {
-      "description": "Produce an attestation",
+      "description": "Run attestation pipeline: DISCOVER -> PROBE -> receipt -> VERIFY -> adversarial test",
       "input_schema": {
         "properties": {
-          "subject": {
+          "target": {
             "type": "string"
           }
         },
@@ -21,10 +21,10 @@
       },
       "mutation_class": "write",
       "op": "attest",
-      "required_capability": "verifier-mission.lane-a:write"
+      "required_capability": "verifier-mission.lane-a:attest"
     }
   ],
-  "description": "Lane A attestation (attest/invariants/jwks/receipt).",
+  "description": "NVIDIA NRAS/EAT/JWKS/RIM trust-domain attestation adapter.",
   "name": "verifier-mission-lane-a",
   "receipt_policy": {
     "algorithm": "sha256",

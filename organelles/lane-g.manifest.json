@@ -2,18 +2,18 @@
   "authority": {
     "declared_valence": "candidate",
     "granted_capabilities": [
-      "verifier-mission.lane-g:write"
+      "verifier-mission.lane-g:run"
     ],
     "mutation_class": "write",
     "required_capability": null
   },
-  "codon": "vm",
+  "codon": "vg",
   "contracts": [
     {
-      "description": "Run a battery cell",
+      "description": "Run witness binding over an execution record",
       "input_schema": {
         "properties": {
-          "cell": {
+          "execution": {
             "type": "string"
           }
         },
@@ -21,10 +21,10 @@
       },
       "mutation_class": "write",
       "op": "run",
-      "required_capability": "verifier-mission.lane-g:write"
+      "required_capability": "verifier-mission.lane-g:run"
     }
   ],
-  "description": "Lane G attack battery cells (witness binding runner).",
+  "description": "Independent-witness binding prototype (closes the execution/receipt gap).",
   "name": "verifier-mission-lane-g",
   "receipt_policy": {
     "algorithm": "sha256",

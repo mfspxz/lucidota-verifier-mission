@@ -1,30 +1,23 @@
 {
   "authority": {
     "declared_valence": "candidate",
-    "granted_capabilities": [
-      "verifier-mission.lane-b:external"
-    ],
-    "mutation_class": "external_effect",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
     "required_capability": null
   },
-  "codon": "vm",
+  "codon": "vb",
   "contracts": [
     {
-      "description": "Run an OR probe phase",
+      "description": "Run the read-only discovery probe",
       "input_schema": {
-        "properties": {
-          "phase": {
-            "type": "integer"
-          }
-        },
+        "properties": {},
         "type": "object"
       },
-      "mutation_class": "external_effect",
-      "op": "probe",
-      "required_capability": "verifier-mission.lane-b:external"
+      "mutation_class": "read_only",
+      "op": "probe"
     }
   ],
-  "description": "Lane B OpenRouter probe (network egress).",
+  "description": "Phase-1 read-only discovery probe (redacted output, ledger-logged).",
   "name": "verifier-mission-lane-b",
   "receipt_policy": {
     "algorithm": "sha256",

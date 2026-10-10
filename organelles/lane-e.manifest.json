@@ -5,13 +5,13 @@
     "mutation_class": "read_only",
     "required_capability": null
   },
-  "codon": "vm",
+  "codon": "ve",
   "contracts": [
     {
-      "description": "Verify an identity claim",
+      "description": "Verify a signed attestation",
       "input_schema": {
         "properties": {
-          "claim": {
+          "attestation": {
             "type": "string"
           }
         },
@@ -21,7 +21,7 @@
       "op": "verify"
     }
   ],
-  "description": "Lane E identity verifier.",
+  "description": "Generic local signed-attestation verifier (general information-verification machine).",
   "name": "verifier-mission-lane-e",
   "receipt_policy": {
     "algorithm": "sha256",

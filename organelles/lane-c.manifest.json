@@ -2,15 +2,15 @@
   "authority": {
     "declared_valence": "candidate",
     "granted_capabilities": [
-      "verifier-mission.lane-c:write"
+      "verifier-mission.lane-c:exec"
     ],
     "mutation_class": "write",
     "required_capability": null
   },
-  "codon": "vm",
+  "codon": "vc",
   "contracts": [
     {
-      "description": "Run hardened exec",
+      "description": "Execute a command under hardened confinement",
       "input_schema": {
         "properties": {
           "cmd": {
@@ -21,10 +21,10 @@
       },
       "mutation_class": "write",
       "op": "exec",
-      "required_capability": "verifier-mission.lane-c:write"
+      "required_capability": "verifier-mission.lane-c:exec"
     }
   ],
-  "description": "Lane C hardened execution sandbox.",
+  "description": "Hardened subprocess executor (reference confinement implementation).",
   "name": "verifier-mission-lane-c",
   "receipt_policy": {
     "algorithm": "sha256",
