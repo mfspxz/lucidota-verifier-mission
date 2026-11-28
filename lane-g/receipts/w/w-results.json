@@ -207,12 +207,25 @@
    "severity": "HIGH",
    "triple_split": "a binder without a persisted journal is never born; restart replay + cross-restart equivocation cannot sneak through a memory-only journal",
    "verdict": "PASS"
+  },
+  {
+   "attack_id": "W-12",
+   "expected": "REJECT",
+   "failed_check": null,
+   "got": "REJECT",
+   "invariant": "fail-closed construction",
+   "name": "journal fail-closed at construction (0/False -> WitnessError)",
+   "note": "journal_path 0/False both refuse to construct (WitnessError) \u2014 fail closed",
+   "receipt_id": "att-ca08e6271bad",
+   "severity": "HIGH",
+   "triple_split": "the fail-closed check must test the value, not its string form; a binder without a persisted journal is never born",
+   "verdict": "PASS"
   }
  ],
  "battery": "witness-binding",
  "summary": {
   "holes": 0,
-  "pass": 16,
-  "total": 16
+  "pass": 17,
+  "total": 17
  }
 }

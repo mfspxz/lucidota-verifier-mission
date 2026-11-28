@@ -27,6 +27,8 @@ is about journal persistence):
   W-09   mutual-witness cycle (A<->B) -> UNKNOWN W-CYCLE
   W-11   binder construction with journal_path None/""/blank ->
          WitnessError (fail closed, no memory-only journal)
+  W-12   binder construction with journal_path 0/False (non-string
+         falsy) -> WitnessError (fail closed, no memory-only journal)
 
 PASS = verdict matched doctrine expectation. HOLE = attack succeeded
 against doctrine. Results -> receipts/w/w-results.json + per-attack
@@ -450,6 +452,42 @@ def main():
                      "a binder without a persisted journal is never born; "
                      "restart replay + cross-restart equivocation cannot "
                      "sneak through a memory-only journal")
+
+    # ---- W-12: journal fail-closed — non-string falsy journal_path ----
+    # W-11's construction check stringified its input before testing
+    # it: str(0).strip() == "0" is truthy, so journal_path=0 and
+    # journal_path=False CONSTRUCTED a binder whose `if journal_path:`
+    # guards then skipped journal load AND save entirely — a
+    # memory-only journal through the side door, with the same restart
+    # replay + cross-restart equivocation exposure as None. Non-string
+    # falsy values must refuse to construct exactly like None.
+    b_zero = b_false = None
+    err_zero = err_false = None
+    try:
+        b_zero = WitnessBinder(_make_desk_only(), dict(_WITNESS_ROOTS),
+                               dict(_RUNNER_ROOTS), journal_path=0)
+    except WitnessError as e:
+        err_zero = str(e)
+    try:
+        b_false = WitnessBinder(_make_desk_only(), dict(_WITNESS_ROOTS),
+                                dict(_RUNNER_ROOTS), journal_path=False)
+    except WitnessError as e:
+        err_false = str(e)
+    ok12 = (b_zero is None and err_zero
+            and b_false is None and err_false)
+    v12 = {"verdict": "REJECT" if ok12 else "ACCEPT",
+           "failed_check": None if ok12 else "W-JOURNAL-FAILOPEN",
+           "reason": ("journal_path 0/False both refuse to construct "
+                      "(WitnessError) — fail closed" if ok12 else
+                      "HOLE: a non-string falsy journal_path constructed "
+                      "a binder with a memory-only journal"),
+           "evidence_kind": "ASSERTION"}
+    all_ok &= record("W-12", "journal fail-closed at construction "
+                     "(0/False -> WitnessError)", "REJECT", v12,
+                     "HIGH", "fail-closed construction",
+                     "the fail-closed check must test the value, not "
+                     "its string form; a binder without a persisted "
+                     "journal is never born")
 
     # ---- write results matrix ----
     with open(os.path.join(RECEIPTS_DIR, "w-results.json"), "w") as f:

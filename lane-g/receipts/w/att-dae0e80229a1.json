@@ -24,7 +24,7 @@
   "evidence_kind": "UNKNOWN",
   "exp_id": "exp-1",
   "result": "UNKNOWN",
-  "timestamp": "2026-10-09T00:31:02Z",
+  "timestamp": "2026-11-28T03:58:56Z",
   "tool": "witness.verify",
   "witness_note": "UNKNOWN is not ESTABLISHED. The verifier could not determine the witness channel; the record is not promoted.",
   "witnessed": false

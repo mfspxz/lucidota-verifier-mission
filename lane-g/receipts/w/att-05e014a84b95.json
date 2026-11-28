@@ -19,7 +19,7 @@
   "evidence_kind": "ASSERTION",
   "exp_id": "exp-1",
   "result": "REJECT",
-  "timestamp": "2026-10-09T00:31:02Z",
+  "timestamp": "2026-11-28T03:58:56Z",
   "tool": "witness.verify",
   "witness_note": "The executor cannot witness its own execution. Runner-verified records are assertions until independently witnessed.",
   "witnessed": false

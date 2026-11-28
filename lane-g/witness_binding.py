@@ -156,8 +156,9 @@ class WitnessBinder:
           witness channel).
         journal_path: file for the witness replay/equivocation journal
           (persisted; survives restarts — a memory-only journal would
-          let replays through after restart). REQUIRED: passing None
-          (or any empty/blank path) raises WitnessError (fail closed).
+          let replays through after restart). REQUIRED: passing None,
+          any empty/blank path, or any non-string falsy value (0,
+          False) raises WitnessError (fail closed).
           A missing or memory-only journal is never silently accepted —
           R2 red team proved the default construction let restart
           replays and cross-restart equivocation through (E1a/E1b).
@@ -176,8 +177,10 @@ class WitnessBinder:
           defeat a k-quorum: see witness-key-compromise.md for the
           residual and why out-of-band rotation is the real remediation.
         """
-        if (journal_path is None
-                or not str(journal_path).strip()):
+        if isinstance(journal_path, os.PathLike):
+            journal_path = os.fspath(journal_path)
+        if (not isinstance(journal_path, str)
+                or not journal_path.strip()):
             raise WitnessError(
                 "journal_path is required and must be a non-empty path — "
                 "a missing, empty, or blank journal path would silently "

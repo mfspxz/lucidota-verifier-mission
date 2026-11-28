@@ -70,7 +70,7 @@
   "exp_id": "exp-1",
   "result": "ACCEPT",
   "runner_id": "runner-1",
-  "timestamp": "2026-10-09T00:31:02Z",
+  "timestamp": "2026-11-28T03:58:56Z",
   "tool": "witness.verify",
   "witnessed": true,
   "witnesses": [

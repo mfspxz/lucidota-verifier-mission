@@ -1,0 +1,6 @@
+{
+ "attack_id": "W-12",
+ "attack_name": "journal fail-closed at construction (0/False -> WitnessError)",
+ "battery_verdict": "PASS",
+ "expected": "REJECT"
+}
